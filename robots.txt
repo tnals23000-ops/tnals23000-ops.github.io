@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tnals23000-ops.github.io/instagrid-cropper/sitemap.xml
