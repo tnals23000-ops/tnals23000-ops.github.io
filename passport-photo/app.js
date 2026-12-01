@@ -152,6 +152,11 @@
     if (!silent) track('spec_select', { spec: id });
   }
 
+  function canNativeShare() {
+    return !!navigator.share && (window.matchMedia('(pointer: coarse)').matches ||
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+  }
+
   function pageUrl() {
     var base = location.origin + location.pathname;
     return lang === 'ko' ? base + '?lang=ko' : base;
@@ -172,7 +177,7 @@
     var text = lang === 'ko'
       ? '여권·비자 사진을 나라 규격에 맞춰 자르는 도구, 출시 전 미리보기'
       : 'A passport/visa photo cropper that follows each country\'s spec — pre-launch preview';
-    if (navigator.share) {
+    if (canNativeShare()) {
       navigator.share({ title: title, text: text, url: url }).then(function () {
         track('share_click', { method: 'native', placement: placement, spec: currentSpec });
       }).catch(function (err) {
