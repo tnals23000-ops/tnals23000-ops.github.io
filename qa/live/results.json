@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T07:02:00+09:00",
+  "checked_at": "2026-12-02T07:12:00+09:00",
   "checked_by": "Pickle background agent — remote Chrome (Windows), live GitHub Pages URLs",
   "method": {
     "mobile_390x844": "The published page was rendered inside a same-origin iframe sized 390x844 on the live page, then the iframe area was captured at 1:1. Layout values were read from the iframe's document (innerWidth 390).",
@@ -40,12 +40,27 @@
           "html_lang": "ko",
           "title": "PassportShot — 여권·비자 사진 규격 맞춤 (출시 전 미리보기)",
           "h1": "규격에 맞는 여권사진, 30초면 자르고 맞춥니다.",
-          "chips": ["미국 · 2×2 in", "한국 · 35×45", "솅겐 · 35×45", "인도 · 51×51"],
+          "chips": [
+            "미국 · 2×2 in",
+            "한국 · 35×45",
+            "솅겐 · 35×45",
+            "인도 · 51×51"
+          ],
           "guide_label": "머리 범위",
           "horizontal_overflow_px": 0
+        },
+        "share_footer": {
+          "result": "'Link copied' toast shown, clipboard fallback used",
+          "ga4_event": "share_click { method: clipboard, placement: footer, spec: us }",
+          "note": "Before PR #6 the desktop click did nothing because navigator.share exists on desktop Chrome but shows no sheet; after the fix, native share is used only on coarse-pointer/iPhone/Android."
         }
       },
-      "ga4_events_seen": ["config", "lp_view", "spec_select", "cta_click"],
+      "ga4_events_seen": [
+        "config",
+        "lp_view",
+        "spec_select",
+        "cta_click"
+      ],
       "screenshots": [
         "qa/live/passport-mobile-390.png (390x844)",
         "qa/live/passport-mobile-390-ko.png (390x844)",
@@ -70,10 +85,17 @@
         "note": "The document head stacks on mobile so 'No. INV-2026-014' no longer breaks mid-line."
       },
       "interactions": {
-        "quote_tab": { "doc_title": "QUOTATION", "flag": "This is a quotation, not an invoice." },
+        "quote_tab": {
+          "doc_title": "QUOTATION",
+          "flag": "This is a quotation, not an invoice."
+        },
         "korean_sample_tab": {
           "doc_title": "견적서",
-          "totals": ["공급가액 ₩2,860,000", "부가세 10% ₩286,000", "합계 ₩3,146,000"],
+          "totals": [
+            "공급가액 ₩2,860,000",
+            "부가세 10% ₩286,000",
+            "합계 ₩3,146,000"
+          ],
           "flag": "이 문서는 견적서이며 세금계산서가 아닙니다."
         },
         "cta_download": {
@@ -87,11 +109,25 @@
         "live_http_status": 200,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "bytes": 9946,
-        "sheets": ["Invoice (EN)", "청구서 (KO)", "How to use"],
-        "formulas": ["D13 =B13*C13 (guarded by ISNUMBER)", "D24 =SUM(D13:D22)", "D25 =D24*B25", "D26 =D24+D25"],
+        "sheets": [
+          "Invoice (EN)",
+          "청구서 (KO)",
+          "How to use"
+        ],
+        "formulas": [
+          "D13 =B13*C13 (guarded by ISNUMBER)",
+          "D24 =SUM(D13:D22)",
+          "D25 =D24*B25",
+          "D26 =D24+D25"
+        ],
         "vat_rate_cell": "B25 = 0.1 (10%)"
       },
-      "ga4_events_seen": ["config", "lp_view", "sample_toggle", "cta_click"],
+      "ga4_events_seen": [
+        "config",
+        "lp_view",
+        "sample_toggle",
+        "cta_click"
+      ],
       "screenshots": [
         "qa/live/invoice-mobile-390.png (390x844)",
         "qa/live/invoice-mobile-390-ko.png (390x844)",
@@ -102,7 +138,7 @@
   "not_verified": [
     "Console errors were not instrumented (the remote browser tool exposes no console log); every interactive check above completed without visible error.",
     "GA4 realtime receipt in the Analytics console was not opened — only window.dataLayer was read.",
-    "Real devices (iPhone Safari, Android Chrome) and the native share sheet were not tested; the share button falls back to clipboard copy.",
+    "Real devices (iPhone Safari, Android Chrome) and the native share sheet were not tested; on desktop the share button was verified to copy the link.",
     "Actual visitor numbers are 0 outside these checks — no promotion has run yet."
   ],
   "measurement_warning": "These check sessions sent page_view / cta_click hits to the shared GA4 property G-CRRRHXYT9K (also used by S001). When the 7-day gate is judged, filter by page_path and exclude these developer sessions."
