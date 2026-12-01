@@ -229,6 +229,11 @@
     }
   }
 
+  function canNativeShare() {
+    return !!navigator.share && (window.matchMedia('(pointer: coarse)').matches ||
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+  }
+
   function pageUrl() {
     var base = location.origin + location.pathname;
     return lang === 'ko' ? base + '?lang=ko' : base;
@@ -248,7 +253,7 @@
     var text = lang === 'ko'
       ? '영어·국문 인보이스/견적서 템플릿 무료 배포 — 출시 전 미리보기'
       : 'A free English + Korean invoice/quote template — pre-launch preview';
-    if (navigator.share) {
+    if (canNativeShare()) {
       navigator.share({ title: document.title, text: text, url: url }).then(function () {
         track('share_click', { method: 'native', placement: placement });
       }).catch(function (err) {
