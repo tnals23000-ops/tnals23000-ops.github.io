@@ -34,7 +34,7 @@ export const en = {
   faq2: 'Does quality drop?',
   faq2Body: 'JPEG loses nothing: only metadata segments are cut out. When a photo is rotated, or is PNG or WebP, it is redrawn as it appears (PNG keeps its pixels; JPEG and WebP at 95%).',
   faq3: 'Is my photo uploaded?',
-  faq3Body: 'No. Everything happens inside this browser tab and outbound connections are blocked by the page policy. No account, and reloading clears the photo.',
+  faq3Body: 'No. The photo is processed inside this browser tab and never sent anywhere. Only anonymous page views are counted with Google Analytics 4 — never photo contents. No account, and reloading clears the photo.',
   faq4: 'What stays?',
   faq4Body: 'The file name, its size, and whatever a messenger adds when you send it are outside this tool. Also check you did not add a location tag in Instagram or KakaoTalk.',
   faq5: 'Does HEIC work?',
