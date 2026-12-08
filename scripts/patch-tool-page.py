@@ -11,13 +11,13 @@ import re
 import sys
 
 NAV = (
-    '<nav class="tb-hub" aria-label="Toolbox - all tools">'
+    '<nav class="tb-hub" aria-label="HandyfulTools - all tools">'
     '<a href="/">All tools</a>'
     '<a href="/about/">About</a>'
     '<a href="/privacy/">Privacy</a>'
     '<a href="/terms/">Terms</a>'
     '<a href="/contact/">Contact</a>'
-    '<span class="tb-hub-note">Toolbox &middot; runs in your browser</span>'
+    '<span class="tb-hub-note">HandyfulTools &middot; runs in your browser</span>'
     "</nav>"
 )
 
