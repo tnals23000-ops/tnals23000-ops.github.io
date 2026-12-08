@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+# internal QA and build helpers — not part of the site
+Disallow: /qa/
+Disallow: /scripts/
+Disallow: /.cache/
 
 Sitemap: https://tnals23000-ops.pages.dev/sitemap.xml
