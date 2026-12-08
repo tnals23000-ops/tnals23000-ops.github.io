@@ -85,7 +85,7 @@ def main() -> int:
         if "<link rel=\"stylesheet\" href=\"/hub-foot.css\">" not in html:
             html = html.replace("</head>", '<link rel="stylesheet" href="/hub-foot.css">\n</head>', 1)
         if "</footer>" in html:
-            html = html.replace("</footer>", NAV + "\n</footer>", 1)
+            html = html.replace("</footer>", "</footer>\n" + NAV, 1)
         else:
             html = html.replace("</body>", NAV + "\n</body>", 1)
         changed.append("footer nav")
