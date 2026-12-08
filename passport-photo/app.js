@@ -215,6 +215,7 @@
     } catch (e) { /* ignore */ }
 
     updateSpecText();
+    updateSheetOptions();
     fits();
     render();
   }
@@ -847,6 +848,7 @@
   var params = new URLSearchParams(location.search);
   applyLang(params.get('lang') === 'ko' ? 'ko' : 'en');
   setSpec('us', true);
+  updateSheetOptions();
   fits();
   render();
   track('tool_view', { ref: document.referrer ? 'external' : 'direct' });
