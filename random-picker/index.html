@@ -5,12 +5,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="명단을 붙여넣고 카드 셔플이나 돌림판으로 중복 없이 여러 명을 뽑거나 발표 순서를 정합니다. 이름은 브라우저 안에서만 처리합니다.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; connect-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>뽑기판 — 이름 넣고 바로 뽑기·발표 순서</title>
 <link rel="canonical" href="https://handyfultools.com/random-picker/">
 <link rel="stylesheet" href="./src/style.css">
 <script type="module" src="./src/app.js"></script>
 <link rel="stylesheet" href="/hub-foot.css">
+<!-- Google Analytics 4 — page views only (measurement ID G-CRRRHXYT9K); see /privacy/.
+     Loaded from /hub-ga.js so a strict Content-Security-Policy needs no 'unsafe-inline'.
+     The tool keeps working when gtag.js is blocked. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CRRRHXYT9K"></script>
+<script src="/hub-ga.js"></script>
 </head>
 <body>
 <header class="mast">
