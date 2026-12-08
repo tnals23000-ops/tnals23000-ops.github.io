@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static checks for the hub before deploying: local assets exist, internal links
 resolve to a file or directory index, every translated key exists in both
-directions, and no page accidentally keeps a noindex on a tool page.
+directions, and no page accidentally keeps a noindex on a tool page (S001-S006).
 
 Run from the hub repository root: python3 scripts/check-hub.py
 """
@@ -90,7 +90,7 @@ for page in PAGES:
         if target and not os.path.exists(target):
             problems.append(f"{page}: asset {src} -> missing {os.path.relpath(target, ROOT)}")
 
-    if page.startswith(("instagrid", "image-", "random-", "exif-")):
+    if page.startswith(("instagrid", "image-", "random-", "exif-", "passport-", "invoice-")):
         if re.search(r'content="[^"]*noindex', text):
             problems.append(f"{page}: still noindex")
 

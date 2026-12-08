@@ -4,34 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SwiftInvoice — a clean invoice or quote in one minute, no signup</title>
-<meta name="description" content="Type the client, the items and the tax, and get a professional PDF invoice or quote in English or Korean. Free Excel template to download now; the PDF tool is pre-launch.">
-<meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://tnals23000-ops.github.io/invoice-generator/">
-<link rel="alternate" hreflang="en" href="https://tnals23000-ops.github.io/invoice-generator/">
-<link rel="alternate" hreflang="ko" href="https://tnals23000-ops.github.io/invoice-generator/?lang=ko">
-<link rel="alternate" hreflang="x-default" href="https://tnals23000-ops.github.io/invoice-generator/">
+<meta name="description" content="Type the client, the items and the tax and get a professional invoice or quote as an A4 PDF — in English or Korean, five currencies. Free, no signup, nothing stored on a server.">
+<link rel="canonical" href="https://tnals23000-ops.pages.dev/invoice-generator/">
+<link rel="alternate" hreflang="en" href="https://tnals23000-ops.pages.dev/invoice-generator/">
+<link rel="alternate" hreflang="ko" href="https://tnals23000-ops.pages.dev/invoice-generator/?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://tnals23000-ops.pages.dev/invoice-generator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SwiftInvoice">
 <meta property="og:title" content="SwiftInvoice — invoice or quote in one minute, no signup">
-<meta property="og:description" content="Client, items, tax — laid out as a professional PDF in English or Korean. Free Excel template now; the PDF tool is pre-launch.">
-<meta property="og:url" content="https://tnals23000-ops.github.io/invoice-generator/">
-<meta property="og:image" content="https://tnals23000-ops.github.io/invoice-generator/assets/sample-og.jpg">
+<meta property="og:description" content="Client, items, tax — laid out as a professional A4 invoice or quote in English or Korean. Print to PDF straight from the browser.">
+<meta property="og:url" content="https://tnals23000-ops.pages.dev/invoice-generator/">
+<meta property="og:image" content="https://tnals23000-ops.pages.dev/invoice-generator/assets/sample-og.jpg">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23101318'/%3E%3Cpath d='M13 9h9l5 5v17H13z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M17 20h6M17 24h6M17 28h4' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/hub-foot.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CRRRHXYT9K"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-CRRRHXYT9K', { send_page_view: true, page_title: 'SwiftInvoice landing (sample)', lp: 'invoice-generator' });
+  gtag('config', 'G-CRRRHXYT9K', { send_page_view: true, page_title: 'SwiftInvoice', lp: 'invoice-generator' });
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SwiftInvoice","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","url":"https://tnals23000-ops.pages.dev/invoice-generator/","description":"Builds an invoice or quote in English or Korean with line items, tax and discount, then prints or saves it as an A4 PDF in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["en","ko"]}
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#form">Skip to the invoice form</a>
 
 <header class="top">
   <div class="wrap top-in">
@@ -42,7 +45,7 @@
       <span class="brand-name">SwiftInvoice</span>
     </a>
     <div class="top-right">
-      <span class="pill" data-i18n="nav.badge">Pre-launch preview</span>
+      <span class="pill" data-i18n="nav.badge">Free · no signup · nothing stored on a server</span>
       <div class="lang" role="group" aria-label="Language / 언어">
         <button type="button" class="lang-btn on" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KR</button>
@@ -53,168 +56,226 @@
 
 <main id="main">
   <div class="wrap hero">
-    <div class="hero-copy">
-      <p class="kicker" data-i18n="hero.eyebrow">Invoices · quotes · receipts</p>
+    <div>
+      <p class="kicker" data-i18n="hero.eyebrow">Invoices · quotes</p>
       <h1 data-i18n="hero.title">A clean invoice in one minute. No signup.</h1>
-      <p class="lead" data-i18n="hero.lead">Type the client, the items and the tax. SwiftInvoice lays it out as a professional PDF in English or Korean — your logo, tax number and bank details in the right place.</p>
-      <div class="cta-row">
-        <a class="btn" href="assets/swiftinvoice-template.xlsx" download data-cta="hero" data-i18n="hero.cta">Download the free template</a>
-      </div>
-      <p class="micro" data-i18n="hero.note">A real Excel template in English and Korean — no email, no account. The PDF tool isn't live yet.</p>
-      <p class="meta" data-i18n="hero.meta">Free core: template, totals, VAT, PDF · Later: saved clients and batch sending</p>
+      <p class="lead" data-i18n="hero.lead">Fill in the client and the items on the left; the document on the right updates as you type. Print it to PDF and send it — English or Korean, five currencies, your logo and VAT number in the right place.</p>
     </div>
-
-    <section class="card sample" aria-labelledby="sample-h">
-      <div class="sample-head">
-        <h2 id="sample-h" class="sample-title" data-i18n="sample.title">Sample preview</h2>
-        <span class="tag" data-i18n="sample.tag">Sample</span>
-      </div>
-      <div class="tabs-row">
-        <div class="tabs" role="group" aria-label="Document type">
-          <button type="button" class="tab on" data-doc="invoice" aria-pressed="true" data-i18n="tab.invoice">Invoice</button>
-          <button type="button" class="tab" data-doc="quote" aria-pressed="false" data-i18n="tab.quote">Quote</button>
-        </div>
-        <div class="tabs" role="group" aria-label="Sample language">
-          <button type="button" class="tab on" data-sdoc="en" aria-pressed="true">EN</button>
-          <button type="button" class="tab" data-sdoc="ko" aria-pressed="false">KR</button>
-        </div>
-      </div>
-
-      <div class="doc" id="doc" lang="en">
-        <span class="doc-wm" aria-hidden="true">Sample</span>
-        <div class="doc-in">
-          <div class="doc-head">
-            <div class="doc-brand">
-              <span class="logo" aria-hidden="true">YS</span>
-              <div>
-                <p class="doc-studio">Your Studio</p>
-                <p class="doc-addr">12 Yeonmujang-gil, Seongdong-gu, Seoul<br>hello@yourstudio.example</p>
-              </div>
-            </div>
-            <div class="doc-right">
-              <p class="doc-title" id="doc-title">INVOICE</p>
-              <p class="doc-meta" id="doc-meta">No. INV-2026-014<br>Issued 12 Feb 2026<br>Due 26 Feb 2026</p>
-            </div>
-          </div>
-
-          <div class="parties">
-            <div>
-              <h4 id="bill-label">Bill to</h4>
-              <p>Northwind Atelier<br>Torstraße 12, 10119 Berlin, DE<br>VAT DE000000000</p>
-            </div>
-            <div class="parties-right">
-              <h4 id="tax-label">VAT / Tax ID</h4>
-              <p>123-45-67890</p>
-            </div>
-          </div>
-
-          <table class="items">
-            <thead>
-              <tr>
-                <th scope="col">Description</th>
-                <th scope="col" class="num">Qty</th>
-                <th scope="col" class="num">Unit</th>
-                <th scope="col" class="num">Amount</th>
-              </tr>
-            </thead>
-            <tbody id="items-body">
-              <tr><td><span>SS27 lookbook — design</span></td><td class="num">1</td><td class="num">$1,800.00</td><td class="num">$1,800.00</td></tr>
-              <tr><td><span>Retouch, 12 images</span></td><td class="num">12</td><td class="num">$45.00</td><td class="num">$540.00</td></tr>
-              <tr><td><span>Print production</span></td><td class="num">1</td><td class="num">$520.00</td><td class="num">$520.00</td></tr>
-            </tbody>
-          </table>
-
-          <div class="totals">
-            <div class="row"><span>Subtotal</span><span id="t-sub">$2,860.00</span></div>
-            <div class="row"><span>VAT 10%</span><span id="t-vat">$286.00</span></div>
-            <div class="row total"><span>Total</span><span id="t-total">$3,146.00</span></div>
-          </div>
-
-          <div class="doc-foot">
-            <p>Payment within 14 days · KB 123-456-789012 · Thank you.</p>
-            <p class="doc-flag" id="doc-flag" hidden></p>
-          </div>
-        </div>
-      </div>
-      <p class="sample-note" data-i18n="sample.note">A mock document with made-up client details. Switch the tabs to see the English and Korean layouts.</p>
-    </section>
   </div>
 
-  <section class="sec">
-    <div class="wrap">
-      <p class="kicker" data-i18n="uses.kicker">Where it saves you</p>
-      <h2 data-i18n="uses.title">Three invoices you've probably written by hand.</h2>
-      <div class="uses">
-        <article class="use">
-          <p class="num">01</p>
-          <h3 data-i18n="uses.1.t">Billing a client abroad</h3>
-          <p data-i18n="uses.1.b">An English invoice the client's accountant accepts: tax ID, IBAN, line items and 14-day terms in the usual places.</p>
+  <section class="wrap app" id="app">
+    <section class="form-pane" aria-label="Invoice form">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Document type">
+          <button type="button" class="seg-btn on" data-doctype="invoice" aria-pressed="true" data-i18n="tb.invoice">Invoice</button>
+          <button type="button" class="seg-btn" data-doctype="quote" aria-pressed="false" data-i18n="tb.quote">Quote</button>
+        </div>
+        <div class="tb-rows">
+          <label class="field mini">
+            <span data-i18n="tb.doclang">Document language</span>
+            <select id="doc-lang">
+              <option value="en">English</option>
+              <option value="ko">한국어</option>
+            </select>
+          </label>
+          <label class="field mini">
+            <span data-i18n="tb.currency">Currency</span>
+            <select id="currency">
+              <option value="USD">USD $</option>
+              <option value="KRW">KRW ₩</option>
+              <option value="EUR">EUR €</option>
+              <option value="JPY">JPY ¥</option>
+              <option value="GBP">GBP £</option>
+            </select>
+          </label>
+        </div>
+        <div class="tb-actions">
+          <button type="button" class="btn" id="print" data-i18n="tb.print">Print / Save PDF</button>
+          <button type="button" class="btn-ghost sm" id="json-save" data-i18n="tb.savejson">Save data</button>
+          <button type="button" class="btn-ghost sm" id="json-load" data-i18n="tb.loadjson">Load data</button>
+          <input type="file" id="json-file" accept="application/json,.json" hidden>
+          <button type="button" class="btn-ghost sm" id="new-doc" data-i18n="tb.new">New</button>
+        </div>
+        <p class="save-state" id="save-state" aria-live="polite"></p>
+      </div>
+
+      <form id="form" autocomplete="off" onsubmit="return false">
+        <fieldset class="group">
+          <legend data-i18n="f.from">From — your business</legend>
+          <div class="logo-row">
+            <div class="logo-preview" id="logo-preview" aria-hidden="true"><span>LOGO</span></div>
+            <div class="logo-actions">
+              <label class="btn-ghost sm file-btn">
+                <span data-i18n="f.logo">Logo (optional)</span>
+                <input type="file" id="logo-file" accept="image/*">
+              </label>
+              <button type="button" class="link-btn" id="logo-clear" data-i18n="f.logoclear">Remove</button>
+            </div>
+          </div>
+          <label class="field"><span data-i18n="f.name">Business name</span><input type="text" id="from-name" placeholder="Your Studio"></label>
+          <label class="field"><span data-i18n="f.email">Email</span><input type="email" id="from-email" placeholder="hello@yourstudio.example"></label>
+          <label class="field"><span data-i18n="f.addr">Address</span><textarea id="from-addr" rows="2" placeholder="12 Yeonmujang-gil, Seongdong-gu, Seoul"></textarea></label>
+          <label class="field"><span data-i18n="f.tax">Business / VAT number</span><input type="text" id="from-tax" placeholder="123-45-67890"></label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend data-i18n="f.to">Bill to — your client</legend>
+          <label class="field"><span data-i18n="f.cname">Client name</span><input type="text" id="to-name" placeholder="Northwind Atelier"></label>
+          <label class="field"><span data-i18n="f.ccompany">Company (optional)</span><input type="text" id="to-company" placeholder=""></label>
+          <label class="field"><span data-i18n="f.cemail">Client email</span><input type="email" id="to-email" placeholder="billing@northwind.example"></label>
+          <label class="field"><span data-i18n="f.caddr">Client address</span><textarea id="to-addr" rows="2" placeholder="Torstraße 12, 10119 Berlin, DE"></textarea></label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend data-i18n="f.meta">Document</legend>
+          <div class="two-col">
+            <label class="field"><span data-i18n="f.number">Number</span><input type="text" id="doc-number" placeholder="INV-2026-001"></label>
+            <label class="field"><span data-i18n="f.issue">Issue date</span><input type="date" id="issue-date"></label>
+          </div>
+          <label class="field"><span id="due-label" data-i18n="f.due">Due date</span><input type="date" id="due-date"></label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend data-i18n="f.items">Items</legend>
+          <div class="items-head" aria-hidden="true">
+            <span data-i18n="f.desc">Description</span><span data-i18n="f.qty">Qty</span><span data-i18n="f.price">Unit price</span><span></span>
+          </div>
+          <div id="items"></div>
+          <button type="button" class="add-item" id="add-item" data-i18n="f.additem">+ Add item</button>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend data-i18n="f.totals">Tax and discount</legend>
+          <div class="two-col">
+            <label class="field"><span data-i18n="f.discount">Discount</span><input type="number" id="discount" min="0" step="0.01" value="0"></label>
+            <label class="field"><span data-i18n="f.dtype">Discount type</span>
+              <select id="discount-type">
+                <option value="amount" data-i18n="f.damount">Amount</option>
+                <option value="percent" data-i18n="f.dpercent">Percent %</option>
+              </select>
+            </label>
+          </div>
+          <label class="field"><span data-i18n="f.taxrate">Tax / VAT rate %</span><input type="number" id="tax" min="0" max="100" step="0.1" value="10"></label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend data-i18n="f.notes">Notes and payment details</legend>
+          <label class="field"><span data-i18n="f.noteslabel">Shown under the totals</span><textarea id="notes" rows="3" placeholder="Payment within 14 days · KB 123-456-789012 · Thank you."></textarea></label>
+        </fieldset>
+      </form>
+
+      <p class="form-foot" data-i18n="f.foot">Everything is saved in this browser only (localStorage). Nothing is sent to a server; “Save data” makes a JSON backup you can load on another device.</p>
+    </section>
+
+    <section class="preview-pane" aria-label="Document preview">
+      <div class="preview-bar">
+        <span data-i18n="pv.label">A4 preview</span>
+        <span class="pv-hint" data-i18n="pv.hint">Print or save as PDF — the form is left out.</span>
+      </div>
+      <div class="paper-wrap" id="paper-wrap">
+        <article class="sheet" id="sheet" aria-live="polite">
+          <header class="s-head">
+            <div class="s-brand">
+              <img id="s-logo" alt="" hidden>
+              <span class="s-logo-text" id="s-logo-text">LOGO</span>
+              <div>
+                <p class="s-name" id="s-from-name">Your Studio</p>
+                <p class="s-contact" id="s-contact"></p>
+                <p class="s-addr" id="s-from-addr"></p>
+              </div>
+            </div>
+            <div class="s-meta">
+              <h2 class="s-title" id="s-title">INVOICE</h2>
+              <p class="s-meta-line"><span id="s-no-label">No.</span> <span id="s-number">INV-2026-001</span></p>
+              <p class="s-meta-line"><span id="s-issue-label">Issued</span> <span id="s-issue">—</span></p>
+              <p class="s-meta-line"><span id="s-due-label">Due</span> <span id="s-due">—</span></p>
+            </div>
+          </header>
+
+          <div class="s-parties">
+            <div class="s-to">
+              <h3 id="s-bill-label">Bill to</h3>
+              <p id="s-to-block"></p>
+            </div>
+            <div class="s-tax">
+              <h3 id="s-tax-label">Business / VAT no.</h3>
+              <p id="s-tax">—</p>
+            </div>
+          </div>
+
+          <table class="s-items">
+            <thead>
+              <tr>
+                <th scope="col" id="s-h-desc">Description</th>
+                <th scope="col" class="num" id="s-h-qty">Qty</th>
+                <th scope="col" class="num" id="s-h-price">Unit price</th>
+                <th scope="col" class="num" id="s-h-amount">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="s-items"></tbody>
+          </table>
+
+          <div class="s-totals">
+            <div class="s-row"><span id="s-sub-label">Subtotal</span><span id="s-sub">—</span></div>
+            <div class="s-row" id="s-disc-row" hidden><span id="s-disc-label">Discount</span><span id="s-disc">—</span></div>
+            <div class="s-row" id="s-tax-row" hidden><span id="s-tax-line-label">Tax</span><span id="s-tax-line">—</span></div>
+            <div class="s-row total"><span id="s-total-label">Total</span><span id="s-total">—</span></div>
+          </div>
+
+          <div class="s-notes" id="s-notes-wrap" hidden>
+            <h3 id="s-notes-label">Notes</h3>
+            <p id="s-notes"></p>
+          </div>
+
+          <footer class="s-foot" id="s-foot"></footer>
         </article>
-        <article class="use">
-          <p class="num">02</p>
-          <h3 data-i18n="uses.2.t">The quote that becomes an invoice</h3>
-          <p data-i18n="uses.2.b">Send a quote today; when they say yes, the same lines turn into an invoice with a number and a due date.</p>
-        </article>
-        <article class="use">
-          <p class="num">03</p>
-          <h3 data-i18n="uses.3.t">Ten a month, same studio</h3>
-          <p data-i18n="uses.3.b">Your studio details stay; only the client and the lines change. No copying last month's file and hunting for the old date.</p>
-        </article>
+      </div>
+    </section>
+  </section>
+
+  <section class="sec wrap">
+    <p class="kicker" data-i18n="why.kicker">Which one do I send?</p>
+    <h2 data-i18n="why.title">A quote asks. An invoice asks to be paid.</h2>
+    <div class="two">
+      <div>
+        <h3 data-i18n="why.1t">Quote (견적서)</h3>
+        <p data-i18n="why.1b">Send it before the work. It carries a validity date instead of a due date, and a line saying it is not a tax invoice. When the client says yes, switch the same data to an invoice with one click.</p>
+      </div>
+      <div>
+        <h3 data-i18n="why.2t">Invoice (청구서)</h3>
+        <p data-i18n="why.2b">Send it after the work or the delivery. It needs your business number, the issue date, a due date and, in Korea, the supply amount, VAT and total shown separately — the Korean layout does that by default.</p>
       </div>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap how">
-      <div>
-        <p class="kicker" data-i18n="how.kicker">How it will work</p>
-        <h2 data-i18n="how.title">Three fields, then a PDF.</h2>
-      </div>
-      <ol class="steps">
-        <li><span class="step-n">1</span><div><h3 data-i18n="how.1.t">Fill in who and what</h3><p data-i18n="how.1.b">Client, a few line items, the tax rate if you charge one.</p></div></li>
-        <li><span class="step-n">2</span><div><h3 data-i18n="how.2.t">Pick the language and currency</h3><p data-i18n="how.2.b">English or Korean layout, USD · EUR · KRW, and the date format that country expects.</p></div></li>
-        <li><span class="step-n">3</span><div><h3 data-i18n="how.3.t">Download the PDF</h3><p data-i18n="how.3.b">One page, A4 or Letter, ready to attach to the email you were already writing.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap two">
-      <div>
-        <p class="kicker" data-i18n="lang.kicker">Two languages, two habits</p>
-        <h2 data-i18n="lang.title">Korean invoices don't look like American ones.</h2>
-        <p data-i18n="lang.body">Korean documents want 공급가액, 부가세 and 합계 with the business number up top; English ones want "Invoice", net terms and a tax line. The templates carry both layouts, and the numbers keep their own separators: ₩1,800,000 or $1,800.00.</p>
-      </div>
-      <div>
-        <p class="kicker" data-i18n="caveat.kicker">What it is not</p>
-        <h2 data-i18n="caveat.title">A document builder, not accounting software.</h2>
-        <p data-i18n="caveat.body">SwiftInvoice doesn't file taxes, chase payments or store your books, and nothing here is tax advice. What an invoice must legally contain differs by country — the templates cover the common fields, and you should check your own rules before sending.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap two">
-      <div>
-        <p class="kicker" data-i18n="price.kicker">Free now, paid later</p>
-        <h2 data-i18n="price.title">Free where it should be.</h2>
-        <p data-i18n="price.body">One invoice or quote as a PDF: free. The Excel template: free, no email. Saving clients and sending in batches will be the paid part later, and no price is set yet, so none appears here.</p>
-      </div>
-      <div>
-        <p class="kicker" data-i18n="next.kicker">What happens next</p>
-        <h2 data-i18n="next.title">The template works today.</h2>
-        <p data-i18n="next.body">Download it, delete the sample line items and send your next invoice tonight. When the PDF tool opens, the link will appear on this page — no waiting list to join.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec band">
-    <div class="wrap band-in">
-      <div>
-        <h2 data-i18n="band.title">Start with the template.</h2>
-        <p data-i18n="band.body">Two sheets, English and Korean, with the sums already set up. It costs a click and no address.</p>
-      </div>
-      <a class="btn" href="assets/swiftinvoice-template.xlsx" download data-cta="band" data-i18n="hero.cta">Download the free template</a>
+  <section class="sec wrap">
+    <p class="kicker" data-i18n="faq.kicker">Questions</p>
+    <h2 data-i18n="faq.title">Before you send the first invoice.</h2>
+    <div class="faq">
+      <details open>
+        <summary data-i18n="faq.q1">Is my client data uploaded?</summary>
+        <p data-i18n="faq.a1">No. The document is built in this tab and stored in this browser's localStorage so it survives a refresh. Save data downloads a JSON file you keep yourself. There is no account and no server that holds your clients.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">How do I get a PDF?</summary>
+        <p data-i18n="faq.a2">Press Print / Save PDF and choose “Save as PDF” in the print dialog — on iPhone, share → Print → pinch the preview to open it as a PDF. The page is set to A4 and the form, buttons and this text are left out of the printout.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">Is this a Korean tax invoice (세금계산서)?</summary>
+        <p data-i18n="faq.a3">No. It is a clean invoice or quote document, not an electronic tax invoice filed with the tax office. For VAT filing you still need the official system; this is for the copy your client's admin wants in their inbox.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">Will the numbers be right?</summary>
+        <p data-i18n="faq.a4">Amount per line is quantity × unit price. Subtotal is the sum, then the discount is subtracted, then tax is added on the discounted amount. KRW and JPY are shown without decimals, the others with two. Check the total against your own maths before you send it.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">Can I keep a recurring client's details?</summary>
+        <p data-i18n="faq.a5">Yes — everything you type stays in this browser until you replace it, so the next invoice starts from your business details and you only change the client, the number and the lines. Use New to start from a blank sample, or Save data to keep a copy.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q6">Is there an Excel version?</summary>
+        <p id="faq-xlsx" data-i18n="faq.a6">Yes — a free English + Korean workbook with the sums already set up. Download the <a href="assets/swiftinvoice-template.xlsx" download>SwiftInvoice template</a>.</p>
+      </details>
     </div>
   </section>
 </main>
@@ -223,16 +284,21 @@
   <div class="wrap foot-in">
     <div>
       <p class="foot-brand">SwiftInvoice</p>
-      <p class="foot-note" data-i18n="footer.disclaimer">Pre-launch sample page. Not accounting software and not tax advice. Client, business and bank details shown above are made up.</p>
+      <p class="foot-note" data-i18n="footer.disclaimer">Not accounting software and not tax advice. What an invoice must contain differs by country — check your own rules before sending.</p>
     </div>
     <div class="foot-links">
-      <button type="button" class="btn-ghost" id="share" data-i18n="share.label">Share this page</button>
-      <a href="https://tnals23000-ops.github.io/" data-i18n="footer.more">More free tools</a>
+      <a href="assets/swiftinvoice-template.xlsx" download data-i18n="footer.xlsx">Excel template</a>
+      <button type="button" class="btn-ghost" id="share" data-i18n="share.label">Share this tool</button>
+      <a href="https://tnals23000-ops.pages.dev/" data-i18n="footer.more">More free tools</a>
     </div>
   </div>
   <div class="wrap foot-fine">
     <span data-i18n="footer.fine">No signup · no payment · nothing you type is sent anywhere</span>
   </div>
+  <nav class="tb-hub" aria-label="Toolbox - all tools">
+    <a href="/">All tools</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    <span class="tb-hub-note">Toolbox · runs in your browser</span>
+  </nav>
 </footer>
 
 <div class="toast" id="toast" hidden></div>

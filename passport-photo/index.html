@@ -4,34 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PassportShot — passport &amp; visa photos sized to spec in 30 seconds</title>
-<meta name="description" content="Pick a country and PassportShot sizes your photo to the head height, background and pixels that passport or visa office asks for, then lays it out on a printable sheet. Pre-launch sample page.">
-<meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://tnals23000-ops.github.io/passport-photo/">
-<link rel="alternate" hreflang="en" href="https://tnals23000-ops.github.io/passport-photo/">
-<link rel="alternate" hreflang="ko" href="https://tnals23000-ops.github.io/passport-photo/?lang=ko">
-<link rel="alternate" hreflang="x-default" href="https://tnals23000-ops.github.io/passport-photo/">
+<meta name="description" content="Pick a country, line your photo up with the head-height guides, then download the exact pixel file or a 4×6 print sheet. Runs entirely in your browser — the photo is never uploaded.">
+<link rel="canonical" href="https://tnals23000-ops.pages.dev/passport-photo/">
+<link rel="alternate" hreflang="en" href="https://tnals23000-ops.pages.dev/passport-photo/">
+<link rel="alternate" hreflang="ko" href="https://tnals23000-ops.pages.dev/passport-photo/?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://tnals23000-ops.pages.dev/passport-photo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PassportShot">
 <meta property="og:title" content="PassportShot — passport &amp; visa photos sized to spec">
-<meta property="og:description" content="Pick a country, get the head height, background and pixels right, then print a sheet. Pre-launch sample page — the tool is not live yet.">
-<meta property="og:url" content="https://tnals23000-ops.github.io/passport-photo/">
-<meta property="og:image" content="https://tnals23000-ops.github.io/passport-photo/assets/sample-og.jpg">
+<meta property="og:description" content="Six document specs, head-height guides, a single pixel-perfect file and a 4×6 print sheet. Free, no signup, nothing uploaded.">
+<meta property="og:url" content="https://tnals23000-ops.pages.dev/passport-photo/">
+<meta property="og:image" content="https://tnals23000-ops.pages.dev/passport-photo/assets/sample-og.jpg">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23101318'/%3E%3Crect x='11' y='9' width='18' height='22' rx='2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='4' fill='%23fff'/%3E%3Cpath d='M13 27c1.6-3 4-4.2 7-4.2S25.4 24 27 27' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/hub-foot.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CRRRHXYT9K"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-CRRRHXYT9K', { send_page_view: true, page_title: 'PassportShot landing (sample)', lp: 'passport-photo' });
+  gtag('config', 'G-CRRRHXYT9K', { send_page_view: true, page_title: 'PassportShot', lp: 'passport-photo' });
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PassportShot","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","url":"https://tnals23000-ops.pages.dev/passport-photo/","description":"Crops a photo to passport and visa photo specs with head-height guides and lays it out on a 4x6 inch print sheet, entirely in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["en","ko"]}
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#tool">Skip to the tool</a>
 
 <header class="top">
   <div class="wrap top-in">
@@ -42,7 +45,7 @@
       <span class="brand-name">PassportShot</span>
     </a>
     <div class="top-right">
-      <span class="pill" data-i18n="nav.badge">Pre-launch preview</span>
+      <span class="pill" data-i18n="nav.badge">Free · no signup · nothing uploaded</span>
       <div class="lang" role="group" aria-label="Language / 언어">
         <button type="button" class="lang-btn on" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KR</button>
@@ -55,88 +58,112 @@
   <div class="wrap hero">
     <div class="hero-copy">
       <p class="kicker" data-i18n="hero.eyebrow">Passport · visa · ID photos</p>
-      <h1 data-i18n="hero.title">A passport photo that meets the spec — cropped in 30 seconds.</h1>
-      <p class="lead" data-i18n="hero.lead">Pick a country. PassportShot sizes your photo to the head height, background and pixel size that office asks for, then lays it out on a printable sheet.</p>
-      <div class="cta-row">
-        <button type="button" class="btn" data-cta="hero" data-i18n="hero.cta">Get early access — free</button>
-      </div>
-      <p class="micro" data-i18n="hero.note">No signup, no payment. The tool isn't live yet — everything on this page is a sample.</p>
-      <p class="meta" data-i18n="hero.meta">Specs included: US passport &amp; visa · Korea passport · Schengen visa · India passport</p>
+      <h1 data-i18n="hero.title">A passport photo that meets the spec — cropped here, in 30 seconds.</h1>
+      <p class="lead" data-i18n="hero.lead">Pick the document. Move and zoom your photo until the head sits inside the guides, then download the exact pixel file or a 4×6 inch print sheet with cut marks.</p>
+      <p class="micro" data-i18n="hero.micro">Free, no account. The photo is read in this browser tab and never uploaded — there is no server to send it to.</p>
     </div>
-
-    <section class="card sample" aria-labelledby="sample-h">
-      <div class="sample-head">
-        <h2 id="sample-h" class="sample-title" data-i18n="sample.title">Sample preview</h2>
-        <span class="tag" data-i18n="sample.tag">Sample</span>
-      </div>
-      <div class="chips" role="group" aria-label="Photo spec">
-        <button type="button" class="chip" data-spec="us" aria-pressed="true" data-i18n="chip.us">US · 2×2 in</button>
-        <button type="button" class="chip" data-spec="kr" aria-pressed="false" data-i18n="chip.kr">Korea · 35×45</button>
-        <button type="button" class="chip" data-spec="schengen" aria-pressed="false" data-i18n="chip.schengen">Schengen · 35×45</button>
-        <button type="button" class="chip" data-spec="in" aria-pressed="false" data-i18n="chip.in">India · 51×51</button>
-      </div>
-      <div class="shots">
-        <figure class="shot">
-          <div class="ph before">
-            <img src="assets/sample-portrait.jpg" alt="Sample portrait photo before cropping" width="640" height="853" loading="lazy">
-            <span class="guide g1" aria-hidden="true"></span>
-            <span class="guide g2" aria-hidden="true"></span>
-            <span class="guide-label" aria-hidden="true" data-i18n="guide.label">head range</span>
-          </div>
-          <figcaption><span data-i18n="sample.before">Your photo</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="ph after" id="after">
-            <img src="assets/sample-portrait.jpg" alt="Sample portrait cropped to the selected photo spec" width="640" height="853" loading="lazy">
-            <span class="wm" data-i18n="sample.watermark">Sample</span>
-          </div>
-          <figcaption><span data-i18n="sample.after">To spec</span> · <span id="spec-size">2 × 2 in</span></figcaption>
-        </figure>
-      </div>
-      <dl class="spec-facts">
-        <div><dt data-i18n="sample.f.px">Pixels</dt><dd id="spec-px">600 × 600 px</dd></div>
-        <div><dt data-i18n="sample.f.head">Head height</dt><dd id="spec-head">25–35 mm</dd></div>
-        <div><dt data-i18n="sample.f.bg">Background</dt><dd id="spec-bg">plain white</dd></div>
-      </dl>
-      <p class="sample-note" data-i18n="sample.note">Rendered from a stock portrait, not a real application. Dashed lines mark the head-height range the spec asks for.</p>
-    </section>
+    <div class="hero-stamp" aria-hidden="true">
+      <span class="stamp-k" data-i18n="hero.stampk">6 specs</span>
+      <span class="stamp-v">US · KR · Schengen<br>Japan · India · 3×4</span>
+    </div>
   </div>
 
-  <section class="sec">
-    <div class="wrap">
-      <p class="kicker" data-i18n="uses.kicker">Where it saves you</p>
-      <h2 data-i18n="uses.title">Three moments it's built for.</h2>
-      <div class="uses">
-        <article class="use">
-          <p class="num">01</p>
-          <h3 data-i18n="uses.1.t">The night before the appointment</h3>
-          <p data-i18n="uses.1.b">The photo is 3 mm short of the head height and the counter closes at six.</p>
-        </article>
-        <article class="use">
-          <p class="num">02</p>
-          <h3 data-i18n="uses.2.t">A visa that keeps bouncing</h3>
-          <p data-i18n="uses.2.b">Head too small, background too grey, flash on the glasses — and you find out after paying the fee.</p>
-        </article>
-        <article class="use">
-          <p class="num">03</p>
-          <h3 data-i18n="uses.3.t">One photo, four deadlines</h3>
-          <p data-i18n="uses.3.b">A family renewal in one afternoon: four specs, one print sheet from the shop downstairs.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <section class="wrap" id="tool">
+    <div class="app">
+      <section class="panel controls" aria-label="Photo settings">
+        <div class="ctrl-block">
+          <div class="ctrl-head"><span class="step-dot">1</span><h2 data-i18n="ui.step1">Your photo</h2><button type="button" class="mini-btn" id="replace" data-i18n="ui.replace" hidden>Choose another</button></div>
+          <label class="drop" id="drop" for="file">
+            <span class="drop-icon" aria-hidden="true">＋</span>
+            <strong data-i18n="ui.choose">Choose a photo</strong>
+            <span data-i18n="ui.drophint">or drop one here — JPEG, PNG, WebP</span>
+            <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
+          </label>
+          <p class="hint" id="file-hint" data-i18n="ui.nothing">Nothing is uploaded. Files stay in this tab.</p>
+        </div>
 
-  <section class="sec">
-    <div class="wrap how">
-      <div>
-        <p class="kicker" data-i18n="how.kicker">How it will work</p>
-        <h2 data-i18n="how.title">Three steps, no account.</h2>
-      </div>
-      <ol class="steps">
-        <li><span class="step-n">1</span><div><h3 data-i18n="how.1.t">Pick the document</h3><p data-i18n="how.1.b">Passport, visa or ID — the spec follows the country you choose.</p></div></li>
-        <li><span class="step-n">2</span><div><h3 data-i18n="how.2.t">Let it line up the head</h3><p data-i18n="how.2.b">It centres the face, sets the head height and checks the background, showing what changed.</p></div></li>
-        <li><span class="step-n">3</span><div><h3 data-i18n="how.3.t">Print a sheet, or save the file</h3><p data-i18n="how.3.b">A 4×6 in sheet with cut marks at the photo shop, or the exact pixel file for an online form.</p></div></li>
-      </ol>
+        <div class="ctrl-block">
+          <div class="ctrl-head"><span class="step-dot">2</span><h2 data-i18n="ui.step2">Document</h2></div>
+          <div class="chips" role="group" aria-label="Document spec">
+            <button type="button" class="chip" data-spec="us" aria-pressed="true" data-i18n="chip.us">US passport · 2×2 in</button>
+            <button type="button" class="chip" data-spec="kr" aria-pressed="false" data-i18n="chip.kr">Korea passport · 35×45</button>
+            <button type="button" class="chip" data-spec="schengen" aria-pressed="false" data-i18n="chip.schengen">Schengen visa · 35×45</button>
+            <button type="button" class="chip" data-spec="jp" aria-pressed="false" data-i18n="chip.jp">Japan passport · 35×45</button>
+            <button type="button" class="chip" data-spec="in" aria-pressed="false" data-i18n="chip.in">India passport · 2×2 in</button>
+            <button type="button" class="chip" data-spec="kr34" aria-pressed="false" data-i18n="chip.kr34">Korea ID · 3×4 cm</button>
+          </div>
+          <p class="spec-line" id="spec-line">51 × 51 mm · 600 × 600 px</p>
+        </div>
+
+        <div class="ctrl-block" id="adjust-block">
+          <div class="ctrl-head"><span class="step-dot">3</span><h2 data-i18n="ui.step3">Line up the head</h2></div>
+          <div class="slider-row">
+            <label for="zoom" data-i18n="ui.zoom">Zoom</label>
+            <input type="range" id="zoom" min="100" max="300" value="100" step="1">
+            <output for="zoom" id="zoom-out">100%</output>
+          </div>
+          <div class="slider-row">
+            <label for="rotate" data-i18n="ui.rotate">Rotate</label>
+            <input type="range" id="rotate" min="-10" max="10" value="0" step="0.5">
+            <output for="rotate" id="rotate-out">0°</output>
+          </div>
+          <div class="slider-row">
+            <label for="bright" data-i18n="ui.bright">Brightness</label>
+            <input type="range" id="bright" min="70" max="130" value="100" step="1">
+            <output for="bright" id="bright-out">100%</output>
+          </div>
+          <div class="slider-row">
+            <label for="contrast" data-i18n="ui.contrast">Contrast</label>
+            <input type="range" id="contrast" min="80" max="120" value="100" step="1">
+            <output for="contrast" id="contrast-out">100%</output>
+          </div>
+          <div class="toggle-row">
+            <label class="check"><input type="checkbox" id="guides" checked> <span data-i18n="ui.guides">Head guides</span></label>
+            <button type="button" class="mini-btn" id="reset-crop" data-i18n="ui.reset">Reset crop</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="action-row">
+            <label class="sel-wrap"><span data-i18n="ui.format">File</span>
+              <select id="format">
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/png">PNG</option>
+              </select>
+            </label>
+            <button type="button" class="btn" id="download-photo" data-i18n="ui.download" disabled>Download photo</button>
+          </div>
+          <div class="action-row">
+            <label class="sel-wrap"><span data-i18n="ui.sheet">Sheet</span>
+              <select id="sheet-count">
+                <option value="auto">Auto</option>
+              </select>
+            </label>
+            <button type="button" class="btn-ghost" id="download-sheet" data-i18n="ui.sheetbtn" disabled>4×6 sheet</button>
+          </div>
+          <p class="hint" id="sheet-hint" data-i18n="ui.sheethint">Print the sheet at 100% on 4×6 inch photo paper.</p>
+        </div>
+      </section>
+
+      <section class="panel stage" aria-label="Preview">
+        <div class="stage-top">
+          <span id="stage-spec">US passport &amp; visa</span>
+          <span class="stage-px" id="stage-px">600 × 600 px</span>
+        </div>
+        <div class="stage-canvas" id="stage-canvas">
+          <canvas id="preview" width="600" height="600" aria-label="Cropped photo preview"></canvas>
+          <button type="button" class="stage-empty" id="stage-empty">
+            <span class="drop-icon" aria-hidden="true">＋</span>
+            <span data-i18n="ui.stageempty">Choose a photo to start</span>
+          </button>
+        </div>
+        <p class="stage-hint" data-i18n="ui.stagehint">Drag to reposition · pinch or scroll to zoom · the dashed lines mark the head and eye positions the spec asks for.</p>
+        <dl class="spec-facts">
+          <div><dt data-i18n="ui.f.size">Print size</dt><dd id="fact-size">2 × 2 in</dd></div>
+          <div><dt data-i18n="ui.f.head">Head height</dt><dd id="fact-head">25–35 mm</dd></div>
+          <div><dt data-i18n="ui.f.bg">Background</dt><dd id="fact-bg">plain white</dd></div>
+        </dl>
+      </section>
     </div>
   </section>
 
@@ -152,42 +179,70 @@
               <th scope="col" data-i18n="specs.th.2">Size</th>
               <th scope="col" data-i18n="specs.th.3">Head height</th>
               <th scope="col" data-i18n="specs.th.4">Background</th>
-              <th scope="col" data-i18n="specs.th.5">Print pixels</th>
+              <th scope="col" data-i18n="specs.th.5">File pixels</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">US passport &amp; visa</th>
+              <th scope="row" data-i18n="t.us">US passport &amp; visa</th>
               <td>2 × 2 in (51 × 51 mm)</td>
-              <td>25–35 mm</td>
-              <td>plain white / off-white</td>
-              <td>600 × 600–1200 × 1200</td>
+              <td data-i18n="t.us.head">25–35 mm (1–1⅜ in)</td>
+              <td data-i18n="t.white">plain white / off-white</td>
+              <td>600 × 600 px</td>
             </tr>
             <tr>
-              <th scope="row">Korea passport</th>
+              <th scope="row" data-i18n="t.kr">Korea passport</th>
               <td>35 × 45 mm</td>
-              <td>32–36 mm</td>
-              <td>plain white</td>
-              <td>413 × 531</td>
+              <td data-i18n="t.kr.head">32–36 mm</td>
+              <td data-i18n="t.white">plain white</td>
+              <td>413 × 531 px</td>
             </tr>
             <tr>
-              <th scope="row">Schengen visa</th>
+              <th scope="row" data-i18n="t.schengen">Schengen visa</th>
               <td>35 × 45 mm</td>
-              <td>face 70–80% of frame</td>
-              <td>plain light</td>
-              <td>413 × 531</td>
+              <td data-i18n="t.face">face 70–80% of the frame</td>
+              <td data-i18n="t.light">plain light</td>
+              <td>413 × 531 px</td>
             </tr>
             <tr>
-              <th scope="row">India passport</th>
+              <th scope="row" data-i18n="t.jp">Japan passport</th>
+              <td>35 × 45 mm</td>
+              <td data-i18n="t.jp.head">≈34 mm (32–36 mm)</td>
+              <td data-i18n="t.white">plain white</td>
+              <td>413 × 531 px</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="t.in">India passport &amp; visa</th>
               <td>2 × 2 in (51 × 51 mm)</td>
-              <td>face 70–80% of frame</td>
-              <td>plain light</td>
-              <td>600 × 600</td>
+              <td data-i18n="t.in.head">25–35 mm</td>
+              <td data-i18n="t.white">plain white</td>
+              <td>600 × 600 px</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="t.kr34">Korea ID photo (3×4 cm)</th>
+              <td>30 × 40 mm</td>
+              <td data-i18n="t.kr34.head">25–30 mm</td>
+              <td data-i18n="t.white">plain white</td>
+              <td>354 × 472 px</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="table-note" data-i18n="specs.note">Sources: US Department of State form DS-11 instructions; Korea Ministry of Foreign Affairs passport photo guide (2018 revision); France-Visas photo requirements (Schengen); Indian mission passport photo guidelines. Checked 2026-12-02. Upload pixel limits differ by portal — the numbers above are for 300 dpi print. Always confirm with the office you apply to.</p>
+      <p class="table-note" data-i18n="specs.note">Sources: US Department of State form DS-11 photo instructions; Korea Ministry of Foreign Affairs passport photo guide; France-Visas photo requirements (Schengen); Japanese Ministry of Foreign Affairs passport photo guide; Indian mission passport photo guidelines. Checked 2026-12-08. Pixel sizes are set for 300 dpi print; online application portals may ask for different limits — the download file uses these pixels, so check the portal before uploading. Always confirm with the office you apply to.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap how">
+      <div>
+        <p class="kicker" data-i18n="how.kicker">How it works</p>
+        <h2 data-i18n="how.title">Three steps, no account.</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="step-n">1</span><div><h3 data-i18n="how.1.t">Pick the document</h3><p data-i18n="how.1.b">Passport, visa or ID — size, head height and pixel count follow the country you choose.</p></div></li>
+        <li><span class="step-n">2</span><div><h3 data-i18n="how.2.t">Line up the head</h3><p data-i18n="how.2.b">Drag, zoom and rotate until the top of the head sits between the dashed lines. Brightness and contrast are yours to adjust; the face is never retouched.</p></div></li>
+        <li><span class="step-n">3</span><div><h3 data-i18n="how.3.t">Save the file or the sheet</h3><p data-i18n="how.3.b">One pixel-exact file for an online form, or a 4×6 inch sheet with six photos and cut marks for a photo shop.</p></div></li>
+      </ol>
     </div>
   </section>
 
@@ -196,23 +251,46 @@
       <div>
         <p class="kicker" data-i18n="caveat.kicker">Before you rely on it</p>
         <h2 data-i18n="caveat.title">Some offices don't accept edited photos.</h2>
-        <p data-i18n="caveat.body">Korea's 2025 passport guidance says photos retouched with photo software — AI-assisted editing included — are not accepted, and a US passport photo "cannot be digitally altered". Cropping and sizing are layout steps; replacing a background or smoothing skin may not be. So the tool will show the original next to the result and never retouch a face, and this page won't promise that a photo "passes".</p>
+        <p data-i18n="caveat.body">Korea's passport guidance says photos retouched with photo software — AI-assisted editing included — are not accepted, and a US passport photo "cannot be digitally altered". Cropping, scaling and brightness are layout steps; replacing a background or smoothing skin may not be. So the tool never retouches a face, keeps the guides off the saved file, and won't promise that a photo "passes". Confirm the rules with the office you apply to.</p>
       </div>
       <div>
-        <p class="kicker" data-i18n="price.kicker">What stays free</p>
+        <p class="kicker" data-i18n="price.kicker">What's free</p>
         <h2 data-i18n="price.title">Free where it should be.</h2>
-        <p data-i18n="price.body">Cropping, the spec check and the print sheet are free. Background cleanup is free for one photo; extra country sets and multi-photo sheets will be a paid add-on later. No price is set yet, so none is shown here.</p>
+        <p data-i18n="price.body">Every spec, the guides, the single file and the print sheet are free, with no watermark and no signup. Later paid parts would be extras (more countries, background cleanup); the free core stays free.</p>
       </div>
     </div>
   </section>
 
-  <section class="sec band">
-    <div class="wrap band-in">
-      <div>
-        <h2 data-i18n="band.title">Want it before anyone else?</h2>
-        <p data-i18n="band.body">A click is the signal we use to decide whether to build this next. It takes one tap and asks for nothing.</p>
+  <section class="sec">
+    <div class="wrap">
+      <p class="kicker" data-i18n="faq.kicker">Questions</p>
+      <h2 data-i18n="faq.title">Before you upload a photo anywhere.</h2>
+      <div class="faq">
+        <details open>
+          <summary data-i18n="faq.q1">Is my photo uploaded to a server?</summary>
+          <p data-i18n="faq.a1">No. The file is read by JavaScript in this browser tab, drawn to a canvas and saved from there. There is no upload step, no storage bucket and no account that could keep a copy. Closing the tab discards it.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">Does it work on an iPhone?</summary>
+          <p data-i18n="faq.a2">Yes — Safari and Chrome on iOS. Tap Download and the share sheet opens so the file can go to Photos or Files. If the share sheet is unavailable, the result opens in a preview you can press and hold to save.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">What about HEIC photos?</summary>
+          <p data-i18n="faq.a3">Safari can open HEIC; many desktop browsers cannot. If your browser can't decode the file, the tool says so instead of showing a broken photo — export it as JPEG from Photos first, then try again.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q4">Will the photo be accepted?</summary>
+          <p data-i18n="faq.a4">The tool gets size, head height and pixel count right, which are the mechanical reasons photos get rejected. It cannot judge lighting, glasses glare, expression or background uniformity. Read the office's checklist before you pay a fee.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q5">Why only cropping and brightness, no background removal?</summary>
+          <p data-i18n="faq.a5">Because several offices treat background replacement as digital alteration. A clean, evenly lit wall behind you is safer than a convincing fake one. Brightness and contrast are offered because print shops adjust them too.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q6">What is on the 4×6 sheet?</summary>
+          <p data-i18n="faq.a6">As many copies of the chosen size as fit, packed with cut marks: six 35×45 mm photos, or two to six 2×2 in photos, on a 1200 × 1800 px file (4 × 6 in at 300 dpi). Print it at 100% — "fit to page" shrinks the photos and breaks the size.</p>
+        </details>
       </div>
-      <button type="button" class="btn" data-cta="band" data-i18n="hero.cta">Get early access — free</button>
     </div>
   </section>
 </main>
@@ -221,28 +299,33 @@
   <div class="wrap foot-in">
     <div>
       <p class="foot-brand">PassportShot</p>
-      <p class="foot-note" data-i18n="footer.disclaimer">Pre-launch sample page. Not affiliated with any government, embassy or passport office. Specs change — always confirm with the office you apply to.</p>
+      <p class="foot-note" data-i18n="footer.disclaimer">Not affiliated with any government, embassy or passport office. Specs change — always confirm with the office you apply to.</p>
     </div>
     <div class="foot-links">
-      <button type="button" class="btn-ghost" id="share" data-i18n="share.label">Share this page</button>
-      <a href="https://tnals23000-ops.github.io/" data-i18n="footer.more">More free tools</a>
+      <button type="button" class="btn-ghost" id="share" data-i18n="share.label">Share this tool</button>
+      <a href="https://tnals23000-ops.pages.dev/" data-i18n="footer.more">More free tools</a>
     </div>
   </div>
   <div class="wrap foot-fine">
-    <span data-i18n="footer.fine">No signup · no payment · no photo leaves your device (not that there's an upload yet)</span>
+    <span data-i18n="footer.fine">No signup · no payment · no photo leaves your device</span>
   </div>
+  <nav class="tb-hub" aria-label="Toolbox - all tools">
+    <a href="/">All tools</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    <span class="tb-hub-note">Toolbox · runs in your browser</span>
+  </nav>
 </footer>
 
 <div class="modal" id="modal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-h">
-    <h2 id="modal-h" data-i18n="modal.title">You're counted.</h2>
-    <p data-i18n="modal.body">This preview can't store an email address yet, so the click itself is the record: it tells us how many people want PassportShot, and for which document.</p>
-    <p data-i18n="modal.body2">When the tool opens, the download link will sit right here on this page.</p>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="modal-h">
+    <h2 id="modal-h" data-i18n="modal.title">Your photo is ready</h2>
+    <div class="modal-img"><img id="modal-img" alt="Generated photo"></div>
+    <p class="fine" id="modal-meta"></p>
+    <p class="fine" data-i18n="modal.hold">Press and hold the image to save it to Photos, or use Download.</p>
     <div class="sheet-actions">
-      <button type="button" class="btn" id="modal-share" data-i18n="share.label">Share this page</button>
+      <button type="button" class="btn" id="modal-share" data-i18n="modal.share">Save / Share</button>
+      <button type="button" class="btn-ghost" id="modal-download" data-i18n="modal.download">Download</button>
       <button type="button" class="btn-ghost" id="modal-close" data-i18n="modal.close">Close</button>
     </div>
-    <p class="fine" data-i18n="modal.fine">Your selected spec is recorded with the click (no personal details).</p>
   </div>
 </div>
 
