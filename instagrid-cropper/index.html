@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>인스타 3:4 크롭 · 3열 그리드 미리보기 | InstaGrid Cropper</title>
+<meta name="description" content="인스타그램 피드 사진을 3:4·4:5·1:1로 바로 크롭하고, 3열 프로필 그리드에서 어떻게 보이는지 실시간으로 확인하세요. 잘리는 영역 % 표시, 1080px PNG·JPG 저장, 설치·로그인·서버 전송 없이 브라우저에서 끝납니다.">
+
+<link rel="canonical" href="https://tnals23000-ops.pages.dev/instagrid-cropper/">
+<meta name="google-site-verification" content="uBuxA47pCy4m3LTHYAw90sO_sWFZNZLGT3GfBYeM9TI" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InstaGrid Cropper">
+<meta property="og:title" content="인스타 3:4 크롭 · 3열 그리드 미리보기 | InstaGrid Cropper">
+<meta property="og:description" content="3:4·4:5·1:1 크롭 + 3열 프로필 그리드 실시간 미리보기. 잘리는 영역 % 확인 후 1080px PNG·JPG로 바로 저장. 브라우저 안에서만 처리합니다.">
+<meta property="og:url" content="https://tnals23000-ops.pages.dev/instagrid-cropper/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="InstaGrid Cropper — 인스타 3:4 크롭 &amp; 그리드 미리보기">
+<meta name="twitter:description" content="3:4·4:5·1:1 크롭과 3열 그리드 미리보기를 한 화면에서. 1080px PNG·JPG 저장.">
+<meta name="theme-color" content="#111114">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "InstaGrid Cropper",
+  "url": "https://tnals23000-ops.pages.dev/instagrid-cropper/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (browser)",
+  "inLanguage": ["ko", "en"],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "description": "Instagram 3:4 / 4:5 / 1:1 feed crop with a live 3-column profile grid preview. Runs fully in the browser."
+}
+</script>
+<!-- Google Analytics 4 — 방문·저장·업로드·비율 전환 수 집계 (측정 ID G-CRRRHXYT9K).
+     gtag.js가 로드되지 않아도 아래 app.js는 동작한다(계측 호출은 window.gtag 존재 시에만). -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CRRRHXYT9K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CRRRHXYT9K');
+</script>
+<link rel="stylesheet" href="/hub-foot.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <h1 class="brand-line">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"></span>
+        InstaGrid<span class="brand-dim">Cropper</span>
+      </a>
+    </h1>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn on" data-lang="ko">KR</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="tool" id="tool" aria-label="Cropper">
+
+    <!-- 업로드 (첫 화면) -->
+    <div class="drop" id="drop">
+      <input type="file" id="file" accept="image/*" class="drop-file" aria-label="사진 선택 / choose photo">
+      <div class="drop-inner">
+        <div class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        </div>
+        <strong data-i18n="dropTitle">사진을 끌어다 놓거나 눌러서 선택</strong>
+        <span class="dim" data-i18n="dropSub">JPG · PNG · WebP · 서버로 보내지 않습니다</span>
+        <span class="btn primary" id="pickBtn" data-i18n="pick" aria-hidden="true">사진 선택</span>
+      </div>
+    </div>
+
+    <!-- 작업 영역 -->
+    <div class="stage" id="stage" hidden>
+      <p class="edit-now" id="stageCell" hidden>1번 칸 편집 중</p>
+      <div class="stage-head">
+        <div class="seg" role="group" aria-label="Ratio / 비율">
+          <button type="button" class="chip on" data-ratio="0.75" aria-pressed="true">3:4</button>
+          <button type="button" class="chip" data-ratio="0.8" aria-pressed="false">4:5</button>
+          <button type="button" class="chip" data-ratio="1" aria-pressed="false">1:1</button>
+        </div>
+        <div class="seg" role="group" aria-label="Fit / 채우기 방식">
+          <button type="button" class="chip on" data-fit="crop" data-i18n="fillCrop" aria-pressed="true">꽉 채우기</button>
+          <button type="button" class="chip" data-fit="fit" data-i18n="fitPad" aria-pressed="false">여백 맞춤</button>
+          <span class="bgpicks" id="bgPicks" hidden>
+            <button type="button" class="swatch white on" data-bg="#ffffff" aria-label="흰색 배경 / white background"></button>
+            <button type="button" class="swatch black" data-bg="#000000" aria-label="검정 배경 / black background"></button>
+          </span>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="preview" aria-label="Crop preview"></canvas>
+      </div>
+      <p class="hint" id="hint" data-i18n="hint">드래그로 위치를 옮기고, 휠·두 손가락으로 확대하세요</p>
+      <p class="notice" id="notice" role="status" hidden></p>
+
+      <div class="controls">
+        <label class="zoom">
+          <span data-i18n="zoom">확대</span>
+          <input type="range" id="zoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom / 확대">
+        </label>
+        <div class="stat">
+          <span class="dim" data-i18n="lossLabel">잘리는 영역</span>
+          <strong id="loss">0%</strong>
+        </div>
+        <button type="button" class="btn ghost sm" id="resetBtn" data-i18n="reset">위치 초기화</button>
+      </div>
+
+      <div class="savebar">
+        <span class="save-meta">
+          <strong class="save-title" data-i18n="saveTitle">변환 · 저장</strong>
+          <span class="dim"><span id="saveFor">1번 칸 · </span><span id="dim">1080 × 1440</span></span>
+        </span>
+        <div class="savebar-btns">
+          <button type="button" class="btn primary" id="savePng" data-i18n="savePng">PNG 저장</button>
+          <button type="button" class="btn" id="saveJpg" data-i18n="saveJpg">JPG 저장</button>
+          <label for="changeFile" class="btn ghost sm" id="changeBtn" data-i18n="change">사진 바꾸기</label>
+        </div>
+        <input type="file" id="changeFile" accept="image/*" class="hidden-file" aria-label="사진 바꾸기 / change photo">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3열 그리드 미리보기 -->
+  <aside class="gridpanel" aria-label="Grid preview">
+    <div class="panel-head">
+      <h2 data-i18n="gridTitle">3열 그리드 미리보기</h2>
+      <p class="dim" data-i18n="gridSub">칸을 누르면 그 사진을 위에서 바로 변환·저장합니다</p>
+    </div>
+    <p class="edit-now" id="editNow" hidden>1번 칸 편집 중</p>
+
+    <div class="ig-card">
+      <div class="ig-top">
+        <span class="ig-avatar" aria-hidden="true">IG</span>
+        <div class="ig-id">
+          <strong>@your_id</strong>
+          <span class="dim" data-i18n="igSub">게시물 · 프로필</span>
+        </div>
+      </div>
+      <div class="grid" id="grid">
+        <!-- 셀은 app.js가 채웁니다 -->
+      </div>
+    </div>
+
+    <div class="panel-actions">
+      <label for="extraFiles" class="btn ghost sm" id="addOthers" data-i18n="addOthers">다른 칸에 내 사진 넣기</label>
+      <button type="button" class="btn ghost sm" id="fillSamples" data-i18n="samples">샘플로 채우기</button>
+      <button type="button" class="btn ghost sm" id="clearTiles" data-i18n="clear">칸 비우기</button>
+    </div>
+    <input type="file" id="extraFiles" accept="image/*" multiple class="hidden-file" aria-label="그리드 칸에 넣을 사진 선택">
+    <input type="file" id="cellFile" accept="image/*" class="hidden-file" aria-label="빈 칸에 넣을 사진 선택">
+    <p class="note dim" id="gridNote" data-i18n="gridNote">내 사진이 들어있는 칸을 누르면 그 사진이 위 편집기로 올라와 위치·줌·비율·여백을 조절하고 바로 변환·저장할 수 있습니다. 빈 칸이나 샘플 칸을 누르면 그 자리에 사진을 넣습니다.</p>
+  </aside>
+
+</main>
+
+<div class="wrap prose">
+  <section id="guide">
+    <h2 data-i18n="guideTitle">사용법과 인스타 비율 안내</h2>
+
+    <div data-lang-block="ko">
+      <h3>3단계로 끝냅니다</h3>
+      <ol class="steps">
+        <li><strong>사진 올리기</strong> — 첫 화면에 사진을 끌어다 놓거나 눌러서 고릅니다. 파일은 브라우저 밖으로 나가지 않습니다.</li>
+        <li><strong>비율 고르고 위치 잡기</strong> — 3:4(프로필 그리드 기본), 4:5(세로 피드), 1:1(정사각) 중 하나를 누르고, 사진을 드래그해 위치를 잡습니다. 사진 전체를 살리고 싶으면 <em>여백 맞춤</em>을 눌러 흰색·검정 배경 중 하나를 고릅니다. 화면의 <em>잘리는 영역</em> 숫자로 원본에서 얼마나 잘리는지 바로 확인합니다.</li>
+        <li><strong>그리드 확인 후 저장</strong> — 오른쪽 3열 그리드에서 새 사진이 올라간 모습을 보며, 필요한 칸에 내 사진을 더 넣어 전체 피드 배치를 확인합니다. <em>내 사진이 든 칸을 누르면</em> 그 사진이 위 편집기로 올라오고, 그 칸만의 위치·줌·비율·여백을 조절해 <em>PNG 저장</em>·<em>JPG 저장</em>할 수 있습니다. 칸마다 설정이 따로 남으므로 여러 칸을 오가며 하나씩 저장하면 됩니다(폭 1080px 고화질).</li>
+      </ol>
+
+      <h3>인스타 피드·그리드 비율</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>비율</th><th>저장 크기</th><th>쓰는 곳</th></tr></thead>
+          <tbody>
+            <tr><td><strong>3:4</strong></td><td>1080 × 1440</td><td>프로필 그리드 기본값. 2025년 그리드 개편 이후 세로형 게시물이 이 비율로 잘려 보입니다.</td></tr>
+            <tr><td><strong>4:5</strong></td><td>1080 × 1350</td><td>피드에서 가장 크게 보이는 세로형 비율. 세로 사진·인물 사진에 많이 씁니다.</td></tr>
+            <tr><td><strong>1:1</strong></td><td>1080 × 1080</td><td>정사각 게시물. 예전 피드 비율로, 그리드에서도 그대로 정사각으로 보입니다.</td></tr>
+            <tr><td><strong>여백 맞춤</strong></td><td>1080 × 1440 등</td><td>사진을 자르지 않고 선택한 비율 안에 넣고 남는 곳을 흰색·검정으로 채웁니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">비율과 노출 방식은 인스타그램 앱 업데이트로 바뀔 수 있습니다. 업로드 화면의 미리보기로 최종 확인하는 것이 가장 정확합니다.</p>
+
+      <h3>개인정보</h3>
+      <p>사진은 서버로 전송되지 않습니다. 크롭·미리보기·저장이 모두 브라우저 안(Canvas)에서 처리되고, 계정·로그인·DB가 없습니다. 페이지를 닫으면 올린 사진은 남지 않습니다. 선택한 언어 설정만 이 브라우저에 저장됩니다. 서비스 개선을 위해 Google Analytics로 익명 방문 통계(방문 수, 업로드·비율 변경·저장 버튼 사용 횟수)만 수집하며, 사진·파일명·이미지 내용은 수집하지 않습니다.</p>
+    </div>
+
+    <div data-lang-block="en" hidden>
+      <h3>Three steps</h3>
+      <ol class="steps">
+        <li><strong>Add a photo</strong> — drop it on the first screen or tap to choose. Nothing leaves your browser.</li>
+        <li><strong>Pick a ratio and position</strong> — tap 3:4 (the profile grid default), 4:5 (tall feed), or 1:1 (square), then drag the photo into place. To keep the whole photo, choose <em>Fit</em> and pick a white or black background. The <em>cropped away</em> figure shows exactly how much of the original is lost.</li>
+        <li><strong>Check the grid, then save</strong> — see how the photo looks in the 3-column grid, add your own photos to the other cells to judge the whole feed, then save as PNG or JPG at 1080 px wide. <em>Tap a cell that holds one of your photos</em> to bring it up to the editor above; each cell keeps its own position, zoom, ratio and padding, so you can move between cells and save them one at a time.</li>
+      </ol>
+
+      <h3>Instagram feed and grid ratios</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ratio</th><th>Output</th><th>Where it is used</th></tr></thead>
+          <tbody>
+            <tr><td><strong>3:4</strong></td><td>1080 × 1440</td><td>The profile grid default; since the 2025 grid change, portrait posts are cropped to this shape in the grid.</td></tr>
+            <tr><td><strong>4:5</strong></td><td>1080 × 1350</td><td>The tallest ratio shown in the feed; common for portraits.</td></tr>
+            <tr><td><strong>1:1</strong></td><td>1080 × 1080</td><td>Square posts, the classic feed ratio.</td></tr>
+            <tr><td><strong>Fit</strong></td><td>1080 × 1440 and so on</td><td>Keep the whole photo inside the chosen ratio and pad the rest with white or black.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Ratios and how posts are displayed can change with Instagram updates. The preview in the upload screen is the final word.</p>
+
+      <h3>Privacy</h3>
+      <p>Your photo is never uploaded. Cropping, previewing and saving all happen in the browser with Canvas; there is no account, login or database. Closing the page discards the photo. Only the language you pick is kept in this browser. To improve the service we collect anonymous usage statistics with Google Analytics (visits and how often upload, ratio change and save are used); photos, file names and image content are never collected.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 data-i18n="faqTitle">자주 묻는 질문</h2>
+
+    <div data-lang-block="ko">
+      <details><summary>잘리는 영역 %가 무슨 뜻인가요?</summary><p>지금 화면에 보이는 결과물에 원본 사진의 몇 %가 들어가지 않는지를 뜻합니다. 4:3 가로 사진을 3:4로 바꾸면 보통 40% 넘게 잘립니다. 숫자가 부담되면 <em>여백 맞춤</em>으로 바꿔 원본을 모두 살리세요.</p></details>
+      <details><summary>사진이 서버로 올라가나요?</summary><p>아니요. 파일은 브라우저 메모리에서만 처리되고 어떤 서버로도 전송되지 않습니다. 네트워크를 끄고도 동작합니다.</p></details>
+      <details><summary>저장 파일이 흐려 보여요.</summary><p>출력은 폭 1080px 고정입니다. PNG는 무손실, JPG는 압축 저장이라 JPG에서 약간의 차이가 생길 수 있습니다. 글자·얇은 선이 많은 사진은 PNG를 권합니다.</p></details>
+      <details><summary>여러 장을 한 번에 크롭할 수 있나요?</summary><p>한 장씩 저장합니다. 그리드에서 내 사진이 든 칸을 누르면 그 사진이 위 편집기로 올라오고, 칸마다 비율·여백·위치가 따로 기억되므로 칸을 오가며 각각 저장할 수 있습니다.</p></details>
+      <details><summary>4:5와 3:4 중 뭘 골라야 하나요?</summary><p>프로필 그리드에서 잘리지 않고 보이게 하려면 3:4, 피드에서 가장 크게 보이게 하려면 4:5입니다. 4:5로 올리면 그리드에서는 위아래가 잘려 정사각으로 보입니다.</p></details>
+      <details><summary>휴대폰에서도 되나요?</summary><p>됩니다. 화면 폭에 맞춰 작업 영역이 조정되고, 두 손가락으로 확대·이동할 수 있습니다. 아이폰·안드로이드에서는 <em>PNG 저장</em>·<em>JPG 저장</em>을 누르면 공유 시트가 열리고, 거기서 <em>이미지 저장</em>을 고르면 파일 앱이 아니라 사진첩(앨범)에 바로 저장됩니다. 공유 시트가 뜨지 않는 브라우저에서는 저장할 이미지가 화면에 크게 뜨니, 그 이미지를 길게 눌러 <em>사진에 저장</em>을 고르면 됩니다.</p></details>
+    </div>
+
+    <div data-lang-block="en" hidden>
+      <details><summary>What does “cropped away” mean?</summary><p>It is the share of the original photo that does not appear in the result. Turning a 4:3 landscape photo into 3:4 usually removes more than 40%. If that is too much, switch to <em>Fit</em> to keep everything.</p></details>
+      <details><summary>Is my photo uploaded?</summary><p>No. Files are handled in browser memory only; nothing is sent anywhere, and the tool still works offline.</p></details>
+      <details><summary>The saved file looks soft.</summary><p>Output is fixed at 1080 px wide. PNG is lossless, JPG is compressed, so some difference is expected. Use PNG for images with text or thin lines.</p></details>
+      <details><summary>Can I crop several photos at once?</summary><p>You save them one at a time. Tap a cell that holds one of your photos and it comes up in the editor; each cell remembers its own ratio, padding and position, so you can move between cells and save each one.</p></details>
+      <details><summary>4:5 or 3:4?</summary><p>3:4 keeps the post uncropped in the profile grid; 4:5 is the tallest version shown in the feed, and it appears cropped to a square in the grid.</p></details>
+      <details><summary>Does it work on phones?</summary><p>Yes. The workspace follows the screen width, and you can pinch to zoom and drag to move. On iPhone and Android, <em>Save PNG</em> or <em>Save JPG</em> opens the share sheet — choose <em>Save Image</em> there and it goes straight to Photos, not the Files app. In browsers that cannot open the share sheet, the image is shown large on screen: press and hold it and choose <em>Save to Photos</em>.</p></details>
+    </div>
+  </section>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span data-i18n="footNote">사진은 서버로 보내지 않습니다 · 익명 방문 통계(Google Analytics)만 사용합니다</span>
+    <span class="dim">InstaGrid Cropper</span>
+  </div>
+<nav class="tb-hub" aria-label="Toolbox - all tools"><a href="/">All tools</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a><span class="tb-hub-note">Toolbox &middot; runs in your browser</span></nav>
+</footer>
+
+<!-- 공유 시트를 쓸 수 없을 때의 저장 미리보기 (길게 눌러 사진에 저장) -->
+<div class="save-modal" id="saveModal" hidden>
+  <div class="save-modal-card" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+    <h2 id="saveModalTitle" data-i18n="modalTitle">이미지를 길게 눌러 저장하세요</h2>
+    <div class="save-modal-img"><img id="saveModalImg" alt="" decoding="sync"></div>
+    <p class="save-modal-hint" id="saveModalHint" data-i18n="modalHint">아이폰은 위 이미지를 1~2초 길게 누른 뒤 ‘사진에 저장’을 고르면 사진첩에 들어갑니다. 안 되면 아래 버튼을 쓰세요.</p>
+    <div class="save-modal-btns">
+      <button type="button" class="btn primary" id="saveModalShare" data-i18n="modalShare" hidden>공유 시트 열기</button>
+      <a class="btn" id="saveModalDownload" download data-i18n="modalDownload">파일로 다운로드</a>
+      <button type="button" class="btn ghost" id="saveModalClose" data-i18n="modalClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

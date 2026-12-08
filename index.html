@@ -1,26 +1,285 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="naver-site-verification" content="0e02625883a9482b29fbc3c1d753b0a5765039a4" />
-  <title>웹 도구 모음 · tnals23000-ops</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 640px; margin: 48px auto; padding: 0 20px; color: #111; line-height: 1.6; }
-    h1 { font-size: 1.4rem; margin-bottom: 8px; }
-    p { color: #555; margin-top: 0; }
-    .card { display: block; padding: 16px 18px; border: 1px solid #e5e7eb; border-radius: 12px; text-decoration: none; color: inherit; margin-top: 20px; }
-    .card:hover { border-color: #111; }
-    .title { font-weight: 700; font-size: 1.05rem; }
-    .desc { font-size: 0.92rem; color: #555; margin-top: 4px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolbox — free browser tools for photos, names and files</title>
+<meta name="description" content="Four free tools that run entirely in your browser: crop Instagram photos to 3:4, shrink a photo to 100 KB, draw names from a list, and remove GPS data from photos. No sign-up, no uploads.">
+<link rel="canonical" href="https://tnals23000-ops.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://tnals23000-ops.pages.dev/">
+<link rel="alternate" hreflang="ko" href="https://tnals23000-ops.pages.dev/?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://tnals23000-ops.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Toolbox">
+<meta property="og:title" content="Toolbox — free browser tools for photos, names and files">
+<meta property="og:description" content="Crop, compress, draw and clean up — all in your browser. No sign-up, no uploads, no installs.">
+<meta property="og:url" content="https://tnals23000-ops.pages.dev/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23101318'/%3E%3Crect x='10' y='14' width='20' height='14' rx='2.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M16 14v-1.5A2.5 2.5 0 0 1 18.5 10h3A2.5 2.5 0 0 1 24 12.5V14' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CRRRHXYT9K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CRRRHXYT9K', { page_title: 'Toolbox · Home', lp: 'home' });
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Toolbox","url":"https://tnals23000-ops.pages.dev/","inLanguage":["en","ko"],"description":"Free single-purpose browser tools for photos, names and files."}
+</script>
 </head>
 <body>
-  <h1>웹 도구 모음</h1>
-  <p>간단하고 빠르게 쓰는 무료 웹 유틸리티를 모아둔 페이지입니다.</p>
-  <a class="card" href="https://tnals23000-ops.github.io/instagrid-cropper/">
-    <div class="title">InstaGrid Cropper</div>
-    <div class="desc">인스타그램 3:4 · 4:5 · 1:1 피드 크롭 &amp; 3열 그리드 미리보기</div>
-  </a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Toolbox home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="10" y="14" width="20" height="14" rx="2.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M16 14v-1.5A2.5 2.5 0 0 1 18.5 10h3A2.5 2.5 0 0 1 24 12.5V14" fill="none" stroke="#fff" stroke-width="3"/></svg></span>
+      <span class="brand-name">Toolbox</span>
+    </a>
+    <div class="top-right">
+      <nav class="nav" aria-label="Site">
+        <a href="/#tools" aria-current="page" data-i18n="nav.tools">Tools</a>
+        <a href="/about/" data-i18n="nav.about">About</a>
+        <a href="/privacy/" data-i18n="nav.privacy">Privacy</a>
+        <a href="/contact/" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <button type="button" class="lang-btn on" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KR</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <p class="kicker" data-i18n="hero.kicker">Free · no sign-up · nothing uploaded</p>
+    <h1 data-i18n="hero.title">Four small tools.<br>Nothing to install, nothing to upload.</h1>
+    <p class="lead" data-i18n="hero.lead">Crop a photo for Instagram, squeeze it under 100 KB, draw names from a list, or strip the location out of a picture before you send it. Each tool does one job, opens in a browser tab, and finishes in seconds.</p>
+    <div class="cta-row">
+      <a class="btn" href="#tools" data-i18n="hero.cta1">Browse the tools</a>
+      <a class="btn-ghost" href="#how" data-i18n="hero.cta2">How they work</a>
+    </div>
+    <p class="micro" data-i18n="hero.micro">Your photos and lists are processed on your device and never sent to a server. See our <a href="/privacy/">Privacy Policy</a>.</p>
+  </section>
+
+  <section class="wrap section" id="tools">
+    <div class="section-head">
+      <h2 data-i18n="tools.title">The tools</h2>
+      <span class="pill" data-i18n="tools.count">4 live · 2 in development</span>
+    </div>
+    <p class="section-sub" data-i18n="tools.sub">Every tool below is free to use right now. Open one, do the thing, save the result — there is no account and no file ever leaves your browser.</p>
+
+    <div class="tools">
+      <a class="tool-card" href="/instagrid-cropper/">
+        <div class="tool-top"><span class="tool-name">InstaGrid Cropper</span><span class="pill live" data-i18n="tools.live">Live</span></div>
+        <p class="tool-desc" data-i18n="card.s001.desc">Crop a photo to the 3:4, 4:5 or 1:1 shape Instagram uses, and see exactly how it will sit in a 3-column profile grid before you post.</p>
+        <ul class="tool-feats">
+          <li data-i18n="card.s001.f1">Live 3-column grid preview, so nothing important gets cut</li>
+          <li data-i18n="card.s001.f2">Shows the percentage of the photo that gets trimmed</li>
+          <li data-i18n="card.s001.f3">Saves a 1080 px PNG or JPG straight to your phone</li>
+        </ul>
+        <span class="tool-open" data-i18n="tools.open">Open tool →</span>
+      </a>
+
+      <a class="tool-card" href="/image-compressor/">
+        <div class="tool-top"><span class="tool-name">FrameFit</span><span class="pill live" data-i18n="tools.live">Live</span></div>
+        <p class="tool-desc" data-i18n="card.s002.desc">Shrink a photo to a target file size — 50, 100 or 200 KB, or a number you type — for forms and upload limits that refuse anything bigger.</p>
+        <ul class="tool-feats">
+          <li data-i18n="card.s002.f1">Compares real byte sizes before and after</li>
+          <li data-i18n="card.s002.f2">Keeps the pixel size unless you agree to a smaller one</li>
+          <li data-i18n="card.s002.f3">Reads JPEG, PNG, WebP and HEIC, and saves to Photos</li>
+        </ul>
+        <span class="tool-open" data-i18n="tools.open">Open tool →</span>
+      </a>
+
+      <a class="tool-card" href="/random-picker/">
+        <div class="tool-top"><span class="tool-name">PickDraw</span><span class="pill live" data-i18n="tools.live">Live</span></div>
+        <p class="tool-desc" data-i18n="card.s003.desc">Paste a list of names, then draw a few winners or shuffle everyone into a presentation order — without anyone being picked twice.</p>
+        <ul class="tool-feats">
+          <li data-i18n="card.s003.f1">No repeats until everyone has had a turn</li>
+          <li data-i18n="card.s003.f2">Card shuffle or spinning wheel</li>
+          <li data-i18n="card.s003.f3">Copy the result, export CSV, or show it full screen</li>
+        </ul>
+        <span class="tool-open" data-i18n="tools.open">Open tool →</span>
+      </a>
+
+      <a class="tool-card" href="/exif-cleaner/">
+        <div class="tool-top"><span class="tool-name">cleanshot</span><span class="pill live" data-i18n="tools.live">Live</span></div>
+        <p class="tool-desc" data-i18n="card.s004.desc">Remove the location, device, lens and timestamp data that a phone camera hides inside a photo, then save a clean copy.</p>
+        <ul class="tool-feats">
+          <li data-i18n="card.s004.f1">Lists what was found before anything is removed</li>
+          <li data-i18n="card.s004.f2">Re-reads the saved file to confirm it is clean</li>
+          <li data-i18n="card.s004.f3">Keeps the picture quality and pixel size</li>
+        </ul>
+        <span class="tool-open" data-i18n="tools.open">Open tool →</span>
+      </a>
+    </div>
+
+    <div class="section-head" style="margin-top:44px">
+      <h2 data-i18n="dev.title">In development</h2>
+      <span class="pill" data-i18n="dev.pill">Preview pages</span>
+    </div>
+    <p class="section-sub" data-i18n="dev.sub">Two more tools are being built. Their pages are early previews: you can see what they will do and try a sample, but the tools themselves are not finished yet.</p>
+    <div class="tools">
+      <a class="tool-card muted" href="/passport-photo/">
+        <div class="tool-top"><span class="tool-name">PassportShot</span><span class="pill" data-i18n="dev.badge">Preview</span></div>
+        <p class="tool-desc" data-i18n="card.s005.desc">Sizes a photo to the head height, background and pixel rules a passport or visa office asks for, then lays it out on a printable sheet.</p>
+        <span class="tool-open" data-i18n="dev.open">See the preview →</span>
+      </a>
+      <a class="tool-card muted" href="/invoice-generator/">
+        <div class="tool-top"><span class="tool-name">SwiftInvoice</span><span class="pill" data-i18n="dev.badge">Preview</span></div>
+        <p class="tool-desc" data-i18n="card.s006.desc">Builds a clean invoice or quote with your items, tax and totals, and exports it with a spreadsheet template you can keep.</p>
+        <span class="tool-open" data-i18n="dev.open">See the preview →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section" id="how">
+    <h2 data-i18n="how.title">How it works</h2>
+    <p class="section-sub" data-i18n="how.sub">Three steps, the same in every tool. Nothing to create, nothing to remember.</p>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n">01</span>
+        <h3 data-i18n="how.s1t">Pick a tool</h3>
+        <p data-i18n="how.s1b">Choose the one job you need — crop, compress, draw or clean — and open it. Every tool opens on the action itself, with no menu in the way.</p>
+      </li>
+      <li class="step">
+        <span class="step-n">02</span>
+        <h3 data-i18n="how.s2t">Work on your device</h3>
+        <p data-i18n="how.s2b">Add a photo or paste a list. The tool reads the file inside this browser tab and shows you the change as you make it. Nothing is uploaded, so there is no waiting for a server.</p>
+      </li>
+      <li class="step">
+        <span class="step-n">03</span>
+        <h3 data-i18n="how.s3t">Save the result</h3>
+        <p data-i18n="how.s3b">On a phone, Save opens the share sheet so the file goes straight to Photos; on a computer it downloads to your folder. Close the tab and nothing is left behind.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap section" id="why">
+    <h2 data-i18n="why.title">Why the tools run in your browser</h2>
+    <p class="section-sub" data-i18n="why.sub">A photo carries a lot with it — where it was taken, which phone took it, and sometimes a face you did not mean to share. The safest way to handle that is to not send it anywhere.</p>
+    <div class="notes">
+      <div class="note">
+        <h3 data-i18n="why.n1t">Nothing is uploaded</h3>
+        <p data-i18n="why.n1b">Photos, names and lists stay in the tab you opened. There is no upload step, no storage bucket and no account that could hold a copy of your file.</p>
+      </div>
+      <div class="note">
+        <h3 data-i18n="why.n2t">Free, without an account</h3>
+        <p data-i18n="why.n2b">No sign-up, no email, no subscription and no watermark. The tools are free to use; the site is supported by the operator and, later, by clearly marked ads.</p>
+      </div>
+      <div class="note">
+        <h3 data-i18n="why.n3t">One job per page</h3>
+        <p data-i18n="why.n3b">Each tool does a single thing and explains how it works underneath, so you can check what it does to your file instead of trusting a black box.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <h2 data-i18n="faq.title">Frequently asked questions</h2>
+    <div class="faq">
+      <details open>
+        <summary data-i18n="faq.q1">Are the tools really free?</summary>
+        <p data-i18n="faq.a1">Yes. All four live tools are free to use without an account, and there is no limit on how many photos or lists you process. If a paid option (such as batch processing) is added later, the free single-file tools will stay free.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">Do my photos get uploaded to a server?</summary>
+        <p data-i18n="faq.a2">No. The image, EXIF and list tools do their work in JavaScript inside your browser tab. Your file is not sent to us, and we could not open it even if we wanted to. Closing or refreshing the tab discards it.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">Do I need to sign up or install anything?</summary>
+        <p data-i18n="faq.a3">No. There is no sign-up, no app to install and no browser extension. Open the page, use the tool, save the result.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">Which browsers and phones work?</summary>
+        <p data-i18n="faq.a4">Current versions of Chrome, Safari, Edge and Firefox on desktop, and Safari on iOS or Chrome on Android. Saving to the photo library uses the phone's share sheet, so it works best in a modern mobile browser. HEIC photos can only be opened by browsers that can decode HEIC (Safari, for example).</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">Can I use the results for work or commercial projects?</summary>
+        <p data-i18n="faq.a5">Yes. The photos, cropped images, compressed files and lists you produce are yours. Nothing in the output is watermarked or restricted. Make sure you have the right to use the photo you are editing in the first place.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q6">How is the site paid for?</summary>
+        <p data-i18n="faq.a6">Toolbox is run by an independent operator and is paid for out of pocket for now. Advertising may be added later to cover hosting costs; any ads would be clearly separated from the tools and served by Google. There are no ads on the site today. See the <a href="/privacy/">Privacy Policy</a> for how measurement works.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q7">Something is broken — how do I tell you?</summary>
+        <p data-i18n="faq.a7">Email <a href="mailto:tnals23000@gmail.com">tnals23000@gmail.com</a> with the tool name, your browser and what happened. Please do not attach the personal photo or list you were working on.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-links">
+      <a href="/" data-i18n="foot.home">All tools</a>
+      <a href="/about/" data-i18n="foot.about">About</a>
+      <a href="/privacy/" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="/terms/" data-i18n="foot.terms">Terms of Service</a>
+      <a href="/contact/" data-i18n="foot.contact">Contact</a>
+      <a href="mailto:tnals23000@gmail.com">tnals23000@gmail.com</a>
+    </div>
+    <p class="foot-note" data-i18n="foot.note">© 2026 Toolbox. Photos and lists are processed on your device; they are never uploaded.</p>
+  </div>
+</footer>
+
+<script>window.HUB_I18N={ko:{
+"page.title":"Toolbox — 사진·이름·파일을 위한 무료 브라우저 도구",
+"nav.tools":"도구","nav.about":"소개","nav.privacy":"개인정보","nav.contact":"문의",
+"hero.kicker":"무료 · 회원가입 없음 · 업로드 없음",
+"hero.title":"작은 도구 네 개.<br>설치도, 업로드도 없습니다.",
+"hero.lead":"인스타용으로 사진을 자르고, 100KB 아래로 줄이고, 명단에서 이름을 뽑고, 보내기 전에 사진 속 위치 정보를 지우세요. 도구마다 하는 일은 하나이고, 브라우저 탭에서 몇 초면 끝납니다.",
+"hero.cta1":"도구 둘러보기","hero.cta2":"사용 방식 보기",
+"hero.micro":"사진과 명단은 기기 안에서 처리되고 서버로 전송되지 않습니다. 자세한 내용은 <a href=\"/privacy/\">개인정보처리방침</a>을 참고하세요.",
+"tools.title":"도구","tools.count":"운영 중 4개 · 개발 중 2개",
+"tools.sub":"아래 도구는 모두 지금 무료로 쓸 수 있습니다. 열어서 작업하고 결과를 저장하세요. 계정도 없고, 파일이 브라우저 밖으로 나가지 않습니다.",
+"tools.live":"운영 중","tools.open":"도구 열기 →",
+"card.s001.desc":"인스타그램이 쓰는 3:4·4:5·1:1 비율로 사진을 자르고, 3열 프로필 그리드에서 어떻게 보일지 올리기 전에 확인하세요.",
+"card.s001.f1":"3열 그리드에서 잘리는 부분을 미리 확인",
+"card.s001.f2":"잘려나가는 영역을 %로 표시",
+"card.s001.f3":"1080px PNG·JPG로 폰 사진첩에 바로 저장",
+"card.s002.desc":"50·100·200KB 또는 직접 입력한 용량 이하로 사진을 줄입니다. 제출처가 더 큰 파일을 받지 않을 때 쓰세요.",
+"card.s002.f1":"압축 전후 실제 바이트 비교",
+"card.s002.f2":"동의 없이는 픽셀 크기를 줄이지 않음",
+"card.s002.f3":"JPEG·PNG·WebP·HEIC 지원, 사진첩 저장",
+"card.s003.desc":"명단을 붙여넣고 몇 명을 뽑거나 전원의 발표 순서를 섞으세요. 같은 사람이 두 번 뽑히지 않습니다.",
+"card.s003.f1":"전원이 한 번씩 뽑힐 때까지 중복 없음",
+"card.s003.f2":"카드 셔플 또는 돌림판",
+"card.s003.f3":"결과 복사·CSV 내려받기·큰 글씨 발표 화면",
+"card.s004.desc":"폰 카메라가 사진 안에 숨겨 둔 위치·기기·촬영 시각 정보를 지우고 깨끗한 사본을 저장합니다.",
+"card.s004.f1":"지우기 전에 무엇이 들어 있는지 항목별로 표시",
+"card.s004.f2":"저장한 파일을 다시 읽어 0건인지 확인",
+"card.s004.f3":"화질과 픽셀 크기는 그대로",
+"dev.title":"개발 중","dev.pill":"미리보기 페이지","dev.badge":"미리보기","dev.open":"미리보기 보기 →",
+"dev.sub":"두 도구를 더 만들고 있습니다. 지금 페이지는 초기 미리보기로, 무엇을 할 도구인지 보고 샘플을 눌러 볼 수는 있지만 아직 완성된 도구는 아닙니다.",
+"card.s005.desc":"여권·비자 사무소가 요구하는 머리 높이·배경·픽셀 규격에 맞춰 사진을 맞추고 인쇄용 시트로 배치합니다.",
+"card.s006.desc":"품목·세금·합계를 넣어 인보이스나 견적서를 만들고, 보관할 수 있는 스프레드시트 템플릿과 함께 내보냅니다.",
+"how.title":"사용 방식","how.sub":"모든 도구가 같은 세 단계입니다. 만들 것도, 기억할 것도 없습니다.",
+"how.s1t":"도구 고르기","how.s1b":"필요한 작업 하나를 골라 여세요. 자르기·압축·추첨·정리 중 하나면 됩니다. 모든 도구가 메뉴 없이 작업 화면부터 열립니다.",
+"how.s2t":"기기에서 작업하기","how.s2b":"사진을 넣거나 명단을 붙여넣으세요. 도구가 이 브라우저 탭 안에서 파일을 읽고 바뀌는 결과를 바로 보여 줍니다. 업로드가 없으니 서버를 기다릴 일도 없습니다.",
+"how.s3t":"결과 저장하기","how.s3b":"휴대폰에서는 저장을 누르면 공유 시트가 열려 사진첩으로 바로 들어가고, 컴퓨터에서는 폴더에 내려받힙니다. 탭을 닫으면 남는 것이 없습니다.",
+"why.title":"도구가 브라우저 안에서 도는 이유",
+"why.sub":"사진 한 장에는 생각보다 많은 것이 담깁니다. 어디서 찍었는지, 어떤 폰으로 찍었는지, 때로는 공유할 생각이 없던 얼굴까지. 가장 안전한 방법은 아무 데도 보내지 않는 것입니다.",
+"why.n1t":"업로드하지 않습니다","why.n1b":"사진과 명단은 연 탭 안에만 있습니다. 업로드 단계도, 파일을 보관하는 저장소도, 사본을 가질 계정도 없습니다.",
+"why.n2t":"계정 없이 무료","why.n2b":"회원가입도 이메일도 구독도 워터마크도 없습니다. 도구는 무료이고, 사이트는 운영자가 직접 부담하며 이후에는 표시가 분명한 광고로 지원될 수 있습니다.",
+"why.n3t":"페이지마다 한 가지 일","why.n3b":"도구마다 하는 일이 하나이고 그 아래에 동작 원리를 적어 두었습니다. 블랙박스를 믿는 대신 파일에 무슨 일이 일어나는지 확인할 수 있습니다.",
+"faq.title":"자주 묻는 질문",
+"faq.q1":"정말 무료인가요?","faq.a1":"네. 운영 중인 도구 네 개는 계정 없이 무료이고, 처리하는 사진·명단 수에 제한이 없습니다. 나중에 일괄 처리 같은 유료 옵션이 생기더라도 무료 단일 파일 도구는 계속 무료로 둡니다.",
+"faq.q2":"사진이 서버로 올라가나요?","faq.a2":"아니요. 이미지·EXIF·명단 도구는 브라우저 탭 안의 자바스크립트로 동작합니다. 파일은 저희에게 전송되지 않고, 원한다 해도 열어 볼 수 없습니다. 탭을 닫거나 새로 고치면 사라집니다.",
+"faq.q3":"가입이나 설치가 필요한가요?","faq.a3":"아니요. 회원가입도, 설치할 앱도, 브라우저 확장도 없습니다. 페이지를 열고, 도구를 쓰고, 결과를 저장하면 끝입니다.",
+"faq.q4":"어떤 브라우저와 휴대폰에서 되나요?","faq.a4":"데스크톱 Chrome·Safari·Edge·Firefox 최신 버전과 iOS Safari, Android Chrome에서 됩니다. 사진첩 저장은 휴대폰 공유 시트를 쓰기 때문에 최신 모바일 브라우저에서 가장 잘 됩니다. HEIC 사진은 HEIC를 읽을 수 있는 브라우저(예: Safari)에서만 열립니다.",
+"faq.q5":"결과를 업무나 상업적으로 써도 되나요?","faq.a5":"네. 만들어 낸 사진·자른 이미지·압축 파일·명단은 사용자의 것입니다. 결과물에 워터마크나 제한이 붙지 않습니다. 다만 편집하려는 사진을 쓸 권리가 있는지는 먼저 확인하세요.",
+"faq.q6":"사이트 운영 비용은 어떻게 충당하나요?","faq.a6":"Toolbox는 개인이 운영하며 지금은 비용을 직접 부담합니다. 나중에 호스팅 비용을 위해 광고가 붙을 수 있고, 광고는 도구와 분명히 구분해 구글을 통해 게재됩니다. 현재 사이트에 광고는 없습니다. 측정 방식은 <a href=\"/privacy/\">개인정보처리방침</a>에 적어 두었습니다.",
+"faq.q7":"문제가 있는데 어떻게 알리나요?","faq.a7":"도구 이름, 브라우저, 어떤 일이 있었는지와 함께 <a href=\"mailto:tnals23000@gmail.com\">tnals23000@gmail.com</a>으로 메일 주세요. 작업하던 개인 사진이나 명단은 첨부하지 마세요.",
+"foot.home":"도구 전체","foot.about":"소개","foot.privacy":"개인정보처리방침","foot.terms":"이용약관","foot.contact":"문의",
+"foot.note":"© 2026 Toolbox. 사진과 명단은 기기에서 처리되며 서버로 업로드되지 않습니다."
+}};</script>
+<script src="/hub.js"></script>
 </body>
 </html>

@@ -1,0 +1,25 @@
+/* Footer navigation injected into the tool pages that live under the hub.
+   Loaded with an absolute path (/hub-foot.css) so the same file works on every
+   host that serves the hub and its /tool/ paths. */
+.tb-hub{
+  max-width:1080px;
+  margin:18px auto 0;
+  padding:14px 24px 0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:6px 18px;
+  border-top:1px solid rgba(0,0,0,.08);
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-size:13px;
+  line-height:1.6;
+  letter-spacing:0;
+  text-align:left;
+}
+.tb-hub a{color:inherit;opacity:.75;text-decoration:none}
+.tb-hub a:hover{opacity:1;text-decoration:underline}
+.tb-hub .tb-hub-note{margin-left:auto;opacity:.55;font-size:12.5px}
+@media (max-width:600px){
+  .tb-hub{padding:14px 20px 0;gap:6px 14px}
+  .tb-hub .tb-hub-note{margin-left:0;width:100%}
+}
