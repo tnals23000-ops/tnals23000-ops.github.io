@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toolbox — free browser tools for photos, names and files</title>
-<meta name="description" content="Four free tools that run entirely in your browser: crop Instagram photos to 3:4, shrink a photo to 100 KB, draw names from a list, and remove GPS data from photos. No sign-up, no uploads.">
+<meta name="description" content="Six free tools that run entirely in your browser: crop Instagram photos, shrink an image under 100 KB, draw names from a list, remove GPS data, size a passport photo, and build an invoice. No sign-up, no uploads.">
 <link rel="canonical" href="https://tnals23000-ops.pages.dev/">
 <link rel="alternate" hreflang="en" href="https://tnals23000-ops.pages.dev/">
 <link rel="alternate" hreflang="ko" href="https://tnals23000-ops.pages.dev/?lang=ko">
@@ -58,8 +58,8 @@
 <main id="main">
   <section class="wrap hero">
     <p class="kicker" data-i18n="hero.kicker">Free · no sign-up · nothing uploaded</p>
-    <h1 data-i18n="hero.title">Four small tools.<br>Nothing to install, nothing to upload.</h1>
-    <p class="lead" data-i18n="hero.lead">Crop a photo for Instagram, squeeze it under 100 KB, draw names from a list, or strip the location out of a picture before you send it. Each tool does one job, opens in a browser tab, and finishes in seconds.</p>
+    <h1 data-i18n="hero.title">Six small tools.<br>Nothing to install, nothing to upload.</h1>
+    <p class="lead" data-i18n="hero.lead">Crop a photo for Instagram, squeeze it under 100 KB, draw names from a list, strip the location out of a picture, size a passport photo to a country's spec, or turn line items into an invoice. Each tool does one job, opens in a browser tab, and finishes in seconds.</p>
     <div class="cta-row">
       <a class="btn" href="#tools" data-i18n="hero.cta1">Browse the tools</a>
       <a class="btn-ghost" href="#how" data-i18n="hero.cta2">How they work</a>
@@ -70,7 +70,7 @@
   <section class="wrap section" id="tools">
     <div class="section-head">
       <h2 data-i18n="tools.title">The tools</h2>
-      <span class="pill" data-i18n="tools.count">4 live · 2 in development</span>
+      <span class="pill" data-i18n="tools.count">6 live tools</span>
     </div>
     <p class="section-sub" data-i18n="tools.sub">Every tool below is free to use right now. Open one, do the thing, save the result — there is no account and no file ever leaves your browser.</p>
 
@@ -118,25 +118,30 @@
         </ul>
         <span class="tool-open" data-i18n="tools.open">Open tool →</span>
       </a>
+
+      <a class="tool-card" href="/passport-photo/">
+        <div class="tool-top"><span class="tool-name">PassportShot</span><span class="pill live" data-i18n="tools.live">Live</span></div>
+        <p class="tool-desc" data-i18n="card.s005.desc">Sizes a photo to the head height, background and pixel rules a passport or visa office asks for, then lays it out on a printable sheet.</p>
+        <ul class="tool-feats">
+          <li data-i18n="card.s005.f1">Six specs: US, Korea, Schengen, Japan, India and a 3×4 ID</li>
+          <li data-i18n="card.s005.f2">Drag, zoom and head guides, then a pixel-exact file</li>
+          <li data-i18n="card.s005.f3">A 4×6 print sheet with six photos and cut marks</li>
+        </ul>
+        <span class="tool-open" data-i18n="tools.open">Open tool →</span>
+      </a>
+
+      <a class="tool-card" href="/invoice-generator/">
+        <div class="tool-top"><span class="tool-name">SwiftInvoice</span><span class="pill live" data-i18n="tools.live">Live</span></div>
+        <p class="tool-desc" data-i18n="card.s006.desc">Builds a clean invoice or quote with your items, tax and totals, and prints it to PDF in English or Korean.</p>
+        <ul class="tool-feats">
+          <li data-i18n="card.s006.f1">Invoice or quote, English or Korean, five currencies</li>
+          <li data-i18n="card.s006.f2">Line items, discount and VAT added up as you type</li>
+          <li data-i18n="card.s006.f3">Print to PDF, plus a JSON backup and an Excel template</li>
+        </ul>
+        <span class="tool-open" data-i18n="tools.open">Open tool →</span>
+      </a>
     </div>
 
-    <div class="section-head" style="margin-top:44px">
-      <h2 data-i18n="dev.title">In development</h2>
-      <span class="pill" data-i18n="dev.pill">Preview pages</span>
-    </div>
-    <p class="section-sub" data-i18n="dev.sub">Two more tools are being built. Their pages are early previews: you can see what they will do and try a sample, but the tools themselves are not finished yet.</p>
-    <div class="tools">
-      <a class="tool-card muted" href="/passport-photo/">
-        <div class="tool-top"><span class="tool-name">PassportShot</span><span class="pill" data-i18n="dev.badge">Preview</span></div>
-        <p class="tool-desc" data-i18n="card.s005.desc">Sizes a photo to the head height, background and pixel rules a passport or visa office asks for, then lays it out on a printable sheet.</p>
-        <span class="tool-open" data-i18n="dev.open">See the preview →</span>
-      </a>
-      <a class="tool-card muted" href="/invoice-generator/">
-        <div class="tool-top"><span class="tool-name">SwiftInvoice</span><span class="pill" data-i18n="dev.badge">Preview</span></div>
-        <p class="tool-desc" data-i18n="card.s006.desc">Builds a clean invoice or quote with your items, tax and totals, and exports it with a spreadsheet template you can keep.</p>
-        <span class="tool-open" data-i18n="dev.open">See the preview →</span>
-      </a>
-    </div>
   </section>
 
   <section class="wrap section" id="how">
@@ -146,7 +151,7 @@
       <li class="step">
         <span class="step-n">01</span>
         <h3 data-i18n="how.s1t">Pick a tool</h3>
-        <p data-i18n="how.s1b">Choose the one job you need — crop, compress, draw or clean — and open it. Every tool opens on the action itself, with no menu in the way.</p>
+        <p data-i18n="how.s1b">Choose the one job you need — crop, compress, draw, clean, size a photo or write an invoice — and open it. Every tool opens on the action itself, with no menu in the way.</p>
       </li>
       <li class="step">
         <span class="step-n">02</span>
@@ -185,7 +190,7 @@
     <div class="faq">
       <details open>
         <summary data-i18n="faq.q1">Are the tools really free?</summary>
-        <p data-i18n="faq.a1">Yes. All four live tools are free to use without an account, and there is no limit on how many photos or lists you process. If a paid option (such as batch processing) is added later, the free single-file tools will stay free.</p>
+        <p data-i18n="faq.a1">Yes. All six tools are free to use without an account, and there is no limit on how many photos, lists or invoices you make. If a paid option (such as batch processing) is added later, the free single-file tools will stay free.</p>
       </details>
       <details>
         <summary data-i18n="faq.q2">Do my photos get uploaded to a server?</summary>
@@ -233,11 +238,11 @@
 "page.title":"Toolbox — 사진·이름·파일을 위한 무료 브라우저 도구",
 "nav.tools":"도구","nav.about":"소개","nav.privacy":"개인정보","nav.contact":"문의",
 "hero.kicker":"무료 · 회원가입 없음 · 업로드 없음",
-"hero.title":"작은 도구 네 개.<br>설치도, 업로드도 없습니다.",
-"hero.lead":"인스타용으로 사진을 자르고, 100KB 아래로 줄이고, 명단에서 이름을 뽑고, 보내기 전에 사진 속 위치 정보를 지우세요. 도구마다 하는 일은 하나이고, 브라우저 탭에서 몇 초면 끝납니다.",
+"hero.title":"작은 도구 여섯 개.<br>설치도, 업로드도 없습니다.",
+"hero.lead":"인스타용으로 사진을 자르고, 100KB 아래로 줄이고, 명단에서 이름을 뽑고, 보내기 전에 사진 속 위치 정보를 지우고, 여권사진을 규격에 맞추고, 품목으로 인보이스를 만드세요. 도구마다 하는 일은 하나이고, 브라우저 탭에서 몇 초면 끝납니다.",
 "hero.cta1":"도구 둘러보기","hero.cta2":"사용 방식 보기",
 "hero.micro":"사진과 명단은 기기 안에서 처리되고 서버로 전송되지 않습니다. 자세한 내용은 <a href=\"/privacy/\">개인정보처리방침</a>을 참고하세요.",
-"tools.title":"도구","tools.count":"운영 중 4개 · 개발 중 2개",
+"tools.title":"도구","tools.count":"운영 중 6개",
 "tools.sub":"아래 도구는 모두 지금 무료로 쓸 수 있습니다. 열어서 작업하고 결과를 저장하세요. 계정도 없고, 파일이 브라우저 밖으로 나가지 않습니다.",
 "tools.live":"운영 중","tools.open":"도구 열기 →",
 "card.s001.desc":"인스타그램이 쓰는 3:4·4:5·1:1 비율로 사진을 자르고, 3열 프로필 그리드에서 어떻게 보일지 올리기 전에 확인하세요.",
@@ -256,12 +261,16 @@
 "card.s004.f1":"지우기 전에 무엇이 들어 있는지 항목별로 표시",
 "card.s004.f2":"저장한 파일을 다시 읽어 0건인지 확인",
 "card.s004.f3":"화질과 픽셀 크기는 그대로",
-"dev.title":"개발 중","dev.pill":"미리보기 페이지","dev.badge":"미리보기","dev.open":"미리보기 보기 →",
-"dev.sub":"두 도구를 더 만들고 있습니다. 지금 페이지는 초기 미리보기로, 무엇을 할 도구인지 보고 샘플을 눌러 볼 수는 있지만 아직 완성된 도구는 아닙니다.",
 "card.s005.desc":"여권·비자 사무소가 요구하는 머리 높이·배경·픽셀 규격에 맞춰 사진을 맞추고 인쇄용 시트로 배치합니다.",
-"card.s006.desc":"품목·세금·합계를 넣어 인보이스나 견적서를 만들고, 보관할 수 있는 스프레드시트 템플릿과 함께 내보냅니다.",
+"card.s005.f1":"미국·한국·솅겐·일본·인도·3×4 여섯 규격",
+"card.s005.f2":"끌어서 맞추는 머리 안내선, 정확한 픽셀 파일",
+"card.s005.f3":"사진 6장과 재단선이 있는 4×6 인화 시트",
+"card.s006.desc":"품목·세금·합계를 넣어 인보이스나 견적서를 만들고 영어·국문 PDF로 인쇄합니다.",
+"card.s006.f1":"청구서 또는 견적서, 영어·국문, 통화 5종",
+"card.s006.f2":"품목·할인·부가세를 입력하면 합계 자동 계산",
+"card.s006.f3":"PDF 인쇄, JSON 백업, 엑셀 템플릿",
 "how.title":"사용 방식","how.sub":"모든 도구가 같은 세 단계입니다. 만들 것도, 기억할 것도 없습니다.",
-"how.s1t":"도구 고르기","how.s1b":"필요한 작업 하나를 골라 여세요. 자르기·압축·추첨·정리 중 하나면 됩니다. 모든 도구가 메뉴 없이 작업 화면부터 열립니다.",
+"how.s1t":"도구 고르기","how.s1b":"필요한 작업 하나를 골라 여세요. 자르기·압축·추첨·정리·사진 규격·인보이스 중 하나면 됩니다. 모든 도구가 메뉴 없이 작업 화면부터 열립니다.",
 "how.s2t":"기기에서 작업하기","how.s2b":"사진을 넣거나 명단을 붙여넣으세요. 도구가 이 브라우저 탭 안에서 파일을 읽고 바뀌는 결과를 바로 보여 줍니다. 업로드가 없으니 서버를 기다릴 일도 없습니다.",
 "how.s3t":"결과 저장하기","how.s3b":"휴대폰에서는 저장을 누르면 공유 시트가 열려 사진첩으로 바로 들어가고, 컴퓨터에서는 폴더에 내려받힙니다. 탭을 닫으면 남는 것이 없습니다.",
 "why.title":"도구가 브라우저 안에서 도는 이유",
@@ -270,7 +279,7 @@
 "why.n2t":"계정 없이 무료","why.n2b":"회원가입도 이메일도 구독도 워터마크도 없습니다. 도구는 무료이고, 사이트는 운영자가 직접 부담하며 이후에는 표시가 분명한 광고로 지원될 수 있습니다.",
 "why.n3t":"페이지마다 한 가지 일","why.n3b":"도구마다 하는 일이 하나이고 그 아래에 동작 원리를 적어 두었습니다. 블랙박스를 믿는 대신 파일에 무슨 일이 일어나는지 확인할 수 있습니다.",
 "faq.title":"자주 묻는 질문",
-"faq.q1":"정말 무료인가요?","faq.a1":"네. 운영 중인 도구 네 개는 계정 없이 무료이고, 처리하는 사진·명단 수에 제한이 없습니다. 나중에 일괄 처리 같은 유료 옵션이 생기더라도 무료 단일 파일 도구는 계속 무료로 둡니다.",
+"faq.q1":"정말 무료인가요?","faq.a1":"네. 도구 여섯 개 모두 계정 없이 무료이고, 처리하는 사진·명단·인보이스 수에 제한이 없습니다. 나중에 일괄 처리 같은 유료 옵션이 생기더라도 무료 단일 파일 도구는 계속 무료로 둡니다.",
 "faq.q2":"사진이 서버로 올라가나요?","faq.a2":"아니요. 이미지·EXIF·명단 도구는 브라우저 탭 안의 자바스크립트로 동작합니다. 파일은 저희에게 전송되지 않고, 원한다 해도 열어 볼 수 없습니다. 탭을 닫거나 새로 고치면 사라집니다.",
 "faq.q3":"가입이나 설치가 필요한가요?","faq.a3":"아니요. 회원가입도, 설치할 앱도, 브라우저 확장도 없습니다. 페이지를 열고, 도구를 쓰고, 결과를 저장하면 끝입니다.",
 "faq.q4":"어떤 브라우저와 휴대폰에서 되나요?","faq.a4":"데스크톱 Chrome·Safari·Edge·Firefox 최신 버전과 iOS Safari, Android Chrome에서 됩니다. 사진첩 저장은 휴대폰 공유 시트를 쓰기 때문에 최신 모바일 브라우저에서 가장 잘 됩니다. HEIC 사진은 HEIC를 읽을 수 있는 브라우저(예: Safari)에서만 열립니다.",

@@ -22,8 +22,8 @@ Published from `main` to:
 | `/privacy/` | Privacy Policy incl. GA4 and AdSense cookie notice | yes |
 | `/terms/` | Terms of Service | yes |
 | `/contact/` | Contact: email, bug reports, privacy requests | yes |
-| `/passport-photo/` | PassportShot — gate-2 landing (S005) | `noindex` |
-| `/invoice-generator/` | SwiftInvoice — gate-2 landing (S006) | `noindex` |
+| `/passport-photo/` | PassportShot (S005) — passport/visa photo cropper, built in this repository | yes |
+| `/invoice-generator/` | SwiftInvoice (S006) — invoice/quote builder, built in this repository | yes |
 | `/hub-foot.css` | Footer navigation shared by the tool copies | — |
 | `/hub.js` | EN/KR toggle for the hub pages | — |
 | `/robots.txt`, `/sitemap.xml` | Search entry points | — |
@@ -32,9 +32,12 @@ Published from `main` to:
 ## The tool copies
 
 GitHub Pages gives a project repository precedence over a folder with the same
-name in this repository, so the four tool paths are served on **github.io** by
-the tool repositories themselves and on **Cloudflare Pages** by the copies kept
-here. The copies are generated, never edited by hand:
+name in this repository, so the four tool paths (S001–S004) are served on
+**github.io** by the tool repositories themselves and on **Cloudflare Pages** by
+the copies kept here. The copies are generated, never edited by hand. S005
+(`/passport-photo/`) and S006 (`/invoice-generator/`) have no separate repository:
+they are first-party pages in this repository, so `sync-tools.sh` never touches
+them.
 
 ```bash
 bash scripts/sync-tools.sh      # clones/updates each tool repo, copies its static
@@ -74,9 +77,10 @@ URLs follow. Use it when the custom domain is connected.
 
 ## Notes for whoever reads this next
 
-- The four tool pages under the hub are Korean-first with an English toggle; the
-  hub pages themselves are English-first with a Korean toggle. That is why the
-  home page reads in English while `/image-compressor/` opens in Korean.
+- The four synced tool pages (S001–S004) are Korean-first with an English toggle;
+the hub pages and S005/S006 are English-first with a Korean (and, for the
+invoice document, a separate document language). That is why the home page reads
+in English while `/image-compressor/` opens in Korean.
 - The "Toolbox" wordmark is a working name; rename it in the pages and in
   `scripts/` once the domain is chosen.
 - `ads.txt` is intentionally absent until an AdSense publisher ID exists.

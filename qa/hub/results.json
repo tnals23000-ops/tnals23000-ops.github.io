@@ -1,0 +1,600 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "pages": [
+    {
+      "name": "home",
+      "path": "/",
+      "errors": [],
+      "mobile_status": 200,
+      "mobile_overflow": {
+        "sw": 390,
+        "iw": 390
+      },
+      "title": "Toolbox — free browser tools for photos, names and files",
+      "h1": "Six small tools.\nNothing to install, nothing to upload.",
+      "desktop_status": 200,
+      "desktop_overflow": {
+        "sw": 1440,
+        "iw": 1440
+      },
+      "links": [
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/#tools",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/contact/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/instagrid-cropper/",
+        "http://127.0.0.1:8765/image-compressor/",
+        "http://127.0.0.1:8765/random-picker/",
+        "http://127.0.0.1:8765/exif-cleaner/",
+        "http://127.0.0.1:8765/passport-photo/",
+        "http://127.0.0.1:8765/invoice-generator/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/terms/",
+        "http://127.0.0.1:8765/contact/"
+      ]
+    },
+    {
+      "name": "tools-instagrid",
+      "path": "/instagrid-cropper/",
+      "errors": [],
+      "mobile_status": 200,
+      "mobile_overflow": {
+        "sw": 390,
+        "iw": 390
+      },
+      "title": "Instagram 3:4 & 4:5 Crop with 3-Column Grid Preview | InstaGrid Cropper",
+      "h1": "InstaGrid\nCropper",
+      "desktop_status": 200,
+      "desktop_overflow": {
+        "sw": 1440,
+        "iw": 1440
+      },
+      "links": [
+        "http://127.0.0.1:8765/instagrid-cropper/",
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/terms/",
+        "http://127.0.0.1:8765/contact/"
+      ]
+    },
+    {
+      "name": "tools-framefit",
+      "path": "/image-compressor/",
+      "errors": [],
+      "mobile_status": 200,
+      "mobile_overflow": {
+        "sw": 390,
+        "iw": 390
+      },
+      "title": "FrameFit — 사진을 목표 용량으로 압축",
+      "h1": "제출할 사진을\n딱 맞는 용량으로.",
+      "desktop_status": 200,
+      "desktop_overflow": {
+        "sw": 1440,
+        "iw": 1440
+      },
+      "links": [
+        "http://127.0.0.1:8765/image-compressor/",
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/terms/",
+        "http://127.0.0.1:8765/contact/"
+      ]
+    },
+    {
+      "name": "tools-pickdraw",
+      "path": "/random-picker/",
+      "errors": [],
+      "mobile_status": 200,
+      "mobile_overflow": {
+        "sw": 390,
+        "iw": 390
+      },
+      "title": "뽑기판 — 이름 넣고 바로 뽑기·발표 순서",
+      "h1": "이름 넣고, 바로 뽑기.",
+      "desktop_status": 200,
+      "desktop_overflow": {
+        "sw": 1440,
+        "iw": 1440
+      },
+      "links": [
+        "http://127.0.0.1:8765/random-picker/",
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/terms/",
+        "http://127.0.0.1:8765/contact/"
+      ]
+    },
+    {
+      "name": "tools-cleanshot",
+      "path": "/exif-cleaner/",
+      "errors": [],
+      "mobile_status": 200,
+      "mobile_overflow": {
+        "sw": 390,
+        "iw": 390
+      },
+      "title": "cleanshot — 사진 위치·기기정보 지우고 저장",
+      "h1": "사진에 숨은 위치,\n지우고 저장.",
+      "desktop_status": 200,
+      "desktop_overflow": {
+        "sw": 1440,
+        "iw": 1440
+      },
+      "links": [
+        "http://127.0.0.1:8765/exif-cleaner/",
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/terms/",
+        "http://127.0.0.1:8765/contact/"
+      ]
+    },
+    {
+      "name": "about",
+      "path": "/about/",
+      "errors": [],
+      "mobile_status": 200,
+      "mobile_overflow": {
+        "sw": 390,
+        "iw": 390
+      },
+      "title": "About Toolbox — who runs it and how the tools are built",
+      "h1": "A small toolbox for jobs that should take one minute.",
+      "desktop_status": 200,
+      "desktop_overflow": {
+        "sw": 1440,
+        "iw": 1440
+      },
+      "links": [
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/#tools",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/contact/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/instagrid-cropper/",
+        "http://127.0.0.1:8765/image-compressor/",
+        "http://127.0.0.1:8765/random-picker/",
+        "http://127.0.0.1:8765/exif-cleaner/",
+        "http://127.0.0.1:8765/passport-photo/",
+        "http://127.0.0.1:8765/invoice-generator/",
+        "http://127.0.0.1:8765/contact/",
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/terms/",
+        "http://127.0.0.1:8765/contact/"
+      ]
+    },
+    {
+      "name": "privacy",
+      "path": "/privacy/",
+      "errors": [],
+      "mobile_status": 200,
+      "mobile_overflow": {
+        "sw": 390,
+        "iw": 390
+      },
+      "title": "Privacy Policy — Toolbox",
+      "h1": "Privacy Policy",
+      "desktop_status": 200,
+      "desktop_overflow": {
+        "sw": 1440,
+        "iw": 1440
+      },
+      "links": [
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/#tools",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/contact/",
+        "http://127.0.0.1:8765/contact/",
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/terms/",
+        "http://127.0.0.1:8765/contact/"
+      ]
+    },
+    {
+      "name": "terms",
+      "path": "/terms/",
+      "errors": [],
+      "mobile_status": 200,
+      "mobile_overflow": {
+        "sw": 390,
+        "iw": 390
+      },
+      "title": "Terms of Service — Toolbox",
+      "h1": "Terms of Service",
+      "desktop_status": 200,
+      "desktop_overflow": {
+        "sw": 1440,
+        "iw": 1440
+      },
+      "links": [
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/#tools",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/contact/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/contact/",
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/terms/",
+        "http://127.0.0.1:8765/contact/"
+      ]
+    },
+    {
+      "name": "contact",
+      "path": "/contact/",
+      "errors": [],
+      "mobile_status": 200,
+      "mobile_overflow": {
+        "sw": 390,
+        "iw": 390
+      },
+      "title": "Contact — Toolbox",
+      "h1": "Tell us what broke, or what is missing.",
+      "desktop_status": 200,
+      "desktop_overflow": {
+        "sw": 1440,
+        "iw": 1440
+      },
+      "links": [
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/#tools",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/contact/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/terms/",
+        "http://127.0.0.1:8765/contact/"
+      ]
+    },
+    {
+      "name": "passport-photo",
+      "path": "/passport-photo/",
+      "errors": [],
+      "mobile_status": 200,
+      "mobile_overflow": {
+        "sw": 390,
+        "iw": 390
+      },
+      "title": "PassportShot — passport & visa photos sized to spec in 30 seconds",
+      "h1": "A passport photo that meets the spec — cropped here, in 30 seconds.",
+      "desktop_status": 200,
+      "desktop_overflow": {
+        "sw": 1440,
+        "iw": 1440
+      },
+      "links": [
+        "http://127.0.0.1:8765/passport-photo/",
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/terms/",
+        "http://127.0.0.1:8765/contact/"
+      ]
+    },
+    {
+      "name": "invoice-generator",
+      "path": "/invoice-generator/",
+      "errors": [],
+      "mobile_status": 200,
+      "mobile_overflow": {
+        "sw": 390,
+        "iw": 390
+      },
+      "title": "SwiftInvoice — a clean invoice or quote in one minute, no signup",
+      "h1": "A clean invoice in one minute. No signup.",
+      "desktop_status": 200,
+      "desktop_overflow": {
+        "sw": 1440,
+        "iw": 1440
+      },
+      "links": [
+        "http://127.0.0.1:8765/invoice-generator/",
+        "http://127.0.0.1:8765/invoice-generator/assets/swiftinvoice-template.xlsx",
+        "http://127.0.0.1:8765/invoice-generator/assets/swiftinvoice-template.xlsx",
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/terms/",
+        "http://127.0.0.1:8765/contact/"
+      ]
+    },
+    {
+      "name": "not-found",
+      "path": "/404.html",
+      "errors": [],
+      "mobile_status": 200,
+      "mobile_overflow": {
+        "sw": 390,
+        "iw": 390
+      },
+      "title": "Page not found — Toolbox",
+      "h1": "That page is not here.",
+      "desktop_status": 200,
+      "desktop_overflow": {
+        "sw": 1440,
+        "iw": 1440
+      },
+      "links": [
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/about/",
+        "http://127.0.0.1:8765/privacy/",
+        "http://127.0.0.1:8765/terms/",
+        "http://127.0.0.1:8765/contact/"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "url": "http://127.0.0.1:8765/",
+      "status": 200,
+      "linked_from": [
+        "/",
+        "/404.html",
+        "/about/",
+        "/contact/",
+        "/exif-cleaner/",
+        "/image-compressor/",
+        "/instagrid-cropper/",
+        "/invoice-generator/",
+        "/passport-photo/",
+        "/privacy/",
+        "/random-picker/",
+        "/terms/"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/#tools",
+      "status": 200,
+      "linked_from": [
+        "/",
+        "/about/",
+        "/contact/",
+        "/privacy/",
+        "/terms/"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/about/",
+      "status": 200,
+      "linked_from": [
+        "/",
+        "/404.html",
+        "/about/",
+        "/contact/",
+        "/exif-cleaner/",
+        "/image-compressor/",
+        "/instagrid-cropper/",
+        "/invoice-generator/",
+        "/passport-photo/",
+        "/privacy/",
+        "/random-picker/",
+        "/terms/"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/contact/",
+      "status": 200,
+      "linked_from": [
+        "/",
+        "/404.html",
+        "/about/",
+        "/contact/",
+        "/exif-cleaner/",
+        "/image-compressor/",
+        "/instagrid-cropper/",
+        "/invoice-generator/",
+        "/passport-photo/",
+        "/privacy/",
+        "/random-picker/",
+        "/terms/"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/exif-cleaner/",
+      "status": 200,
+      "linked_from": [
+        "/",
+        "/about/",
+        "/exif-cleaner/"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/image-compressor/",
+      "status": 200,
+      "linked_from": [
+        "/",
+        "/about/",
+        "/image-compressor/"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/instagrid-cropper/",
+      "status": 200,
+      "linked_from": [
+        "/",
+        "/about/",
+        "/instagrid-cropper/"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/invoice-generator/",
+      "status": 200,
+      "linked_from": [
+        "/",
+        "/about/",
+        "/invoice-generator/"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/invoice-generator/assets/swiftinvoice-template.xlsx",
+      "status": 200,
+      "linked_from": [
+        "/invoice-generator/"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/passport-photo/",
+      "status": 200,
+      "linked_from": [
+        "/",
+        "/about/",
+        "/passport-photo/"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/privacy/",
+      "status": 200,
+      "linked_from": [
+        "/",
+        "/404.html",
+        "/about/",
+        "/contact/",
+        "/exif-cleaner/",
+        "/image-compressor/",
+        "/instagrid-cropper/",
+        "/invoice-generator/",
+        "/passport-photo/",
+        "/privacy/",
+        "/random-picker/",
+        "/terms/"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/random-picker/",
+      "status": 200,
+      "linked_from": [
+        "/",
+        "/about/",
+        "/random-picker/"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/terms/",
+      "status": 200,
+      "linked_from": [
+        "/",
+        "/404.html",
+        "/about/",
+        "/contact/",
+        "/exif-cleaner/",
+        "/image-compressor/",
+        "/instagrid-cropper/",
+        "/invoice-generator/",
+        "/passport-photo/",
+        "/privacy/",
+        "/random-picker/",
+        "/terms/"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "tool": "pickdraw",
+      "ok": true,
+      "detail": {
+        "drawn": "1\n김민지\n2\n최유진",
+        "has_two": true
+      }
+    },
+    {
+      "tool": "framefit",
+      "ok": true,
+      "detail": {
+        "after": "10,622 bytes · 10.622 KB · 80 × 120 px",
+        "download_enabled": true
+      }
+    },
+    {
+      "tool": "cleanshot",
+      "ok": true,
+      "detail": {
+        "findings": "항목\n항목\t값\n회전 방향\t6 · 90° 시계 방향지움",
+        "save_present": true
+      }
+    },
+    {
+      "tool": "instagrid",
+      "ok": true,
+      "detail": {
+        "canvas": false,
+        "note": "Tap a cell with your own photo to bring it up to the editor above and adjust position, zoom, ratio or padding, then convert and save it. Tap an empty or sample cell to put a photo there."
+      }
+    },
+    {
+      "tool": "passport",
+      "ok": true,
+      "detail": {
+        "nonwhite_px": 360000,
+        "spec": "35 × 45 mm · 413 × 531 px",
+        "photo": "passport-kr-413x531.jpg",
+        "sheet": "passport-sheet-4x6-kr-6up.jpg",
+        "size": [
+          413,
+          531
+        ]
+      }
+    },
+    {
+      "tool": "invoice",
+      "ok": true,
+      "detail": {
+        "total": "$3,146.00",
+        "discounted": "$2,831.40",
+        "rows": 4,
+        "ko_title": "청구서",
+        "print": {
+          "form": "none",
+          "width": 794
+        }
+      }
+    }
+  ],
+  "screens": [
+    "qa/hub/home-mobile.jpg",
+    "qa/hub/home-desktop.jpg",
+    "qa/hub/tools-instagrid-mobile.jpg",
+    "qa/hub/tools-instagrid-desktop.jpg",
+    "qa/hub/tools-framefit-mobile.jpg",
+    "qa/hub/tools-framefit-desktop.jpg",
+    "qa/hub/tools-pickdraw-mobile.jpg",
+    "qa/hub/tools-pickdraw-desktop.jpg",
+    "qa/hub/tools-cleanshot-mobile.jpg",
+    "qa/hub/tools-cleanshot-desktop.jpg",
+    "qa/hub/about-mobile.jpg",
+    "qa/hub/about-desktop.jpg",
+    "qa/hub/privacy-mobile.jpg",
+    "qa/hub/privacy-desktop.jpg",
+    "qa/hub/terms-mobile.jpg",
+    "qa/hub/terms-desktop.jpg",
+    "qa/hub/contact-mobile.jpg",
+    "qa/hub/contact-desktop.jpg",
+    "qa/hub/passport-photo-mobile.jpg",
+    "qa/hub/passport-photo-desktop.jpg",
+    "qa/hub/invoice-generator-mobile.jpg",
+    "qa/hub/invoice-generator-desktop.jpg",
+    "qa/hub/not-found-mobile.jpg",
+    "qa/hub/not-found-desktop.jpg"
+  ],
+  "failures": []
+}

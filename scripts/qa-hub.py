@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local QA for the hub: every page, both widths, link targets, and the four tools.
+"""Local QA for the hub: every page, both widths, link targets, and the six tools.
 
 Run from the hub repository root with a static server on 127.0.0.1:8765:
     python3 -m http.server 8765 &   # from the repo root
@@ -131,7 +131,8 @@ def check_links(browser):
 def tool_pickdraw(page):
     page.goto(BASE + "/random-picker/", wait_until="load")
     page.fill("#names", "김민지\n이서연\n박지훈\n최유진\n정하늘")
-    page.select_option("#count-field", "2") if page.query_selector("#count-field") else None
+    if page.query_selector("#count"):
+        page.fill("#count", "2")
     page.click("#draw")
     page.wait_for_timeout(1800)
     text = page.inner_text("#result-list")
@@ -171,6 +172,66 @@ def tool_instagrid(page):
     return info
 
 
+def tool_passport(page):
+    page.goto(BASE + "/passport-photo/", wait_until="load")
+    page.set_input_files("#file", FIXTURE)
+    page.wait_for_function(
+        "() => !document.querySelector('#download-photo').disabled", timeout=15000
+    )
+    page.wait_for_timeout(400)
+    px = page.evaluate(
+        "() => {const c=document.querySelector('#preview');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;"
+        "let n=0;for(let i=0;i<d.length;i+=4){if(d[i]<245||d[i+1]<245||d[i+2]<245)n++;}return n;}"
+    )
+    page.click('.chip[data-spec="kr"]')
+    page.wait_for_timeout(300)
+    spec = page.inner_text("#spec-line")
+    with page.expect_download(timeout=15000) as photo:
+        page.click("#download-photo")
+    with page.expect_download(timeout=15000) as sheet:
+        page.click("#download-sheet")
+    return {
+        "nonwhite_px": px,
+        "spec": spec,
+        "photo": photo.value.suggested_filename,
+        "sheet": sheet.value.suggested_filename,
+        "size": page.eval_on_selector("#preview", "c => [c.width, c.height]"),
+    }
+
+
+def tool_invoice(page):
+    page.goto(BASE + "/invoice-generator/", wait_until="load")
+    page.wait_for_timeout(400)
+    base_total = page.inner_text("#s-total")
+    page.fill("#discount", "10")
+    page.select_option("#discount-type", "percent")
+    page.wait_for_timeout(300)
+    discounted = page.inner_text("#s-total")
+    page.click("#add-item")
+    page.fill(".item-row:last-child .item-desc", "QA line")
+    page.fill(".item-row:last-child .item-qty", "2")
+    page.fill(".item-row:last-child .item-price", "100")
+    page.wait_for_timeout(400)
+    rows = page.eval_on_selector_all("#s-items tr", "els => els.length")
+    page.select_option("#doc-lang", "ko")
+    page.wait_for_timeout(300)
+    ko_title = page.inner_text("#s-title")
+    page.emulate_media(media="print")
+    page.wait_for_timeout(200)
+    print_view = page.evaluate(
+        "() => ({form: getComputedStyle(document.querySelector('.form-pane')).display,"
+        " width: Math.round(document.querySelector('#sheet').getBoundingClientRect().width)})"
+    )
+    page.emulate_media(media="screen")
+    return {
+        "total": base_total,
+        "discounted": discounted,
+        "rows": rows,
+        "ko_title": ko_title,
+        "print": print_view,
+    }
+
+
 def check_tools(browser):
     ctx = browser.new_context(viewport={"width": 1440, "height": 1000})
     page = ctx.new_page()
@@ -179,6 +240,8 @@ def check_tools(browser):
         ("framefit", tool_framefit),
         ("cleanshot", tool_cleanshot),
         ("instagrid", tool_instagrid),
+        ("passport", tool_passport),
+        ("invoice", tool_invoice),
     ):
         try:
             detail = fn(page)
