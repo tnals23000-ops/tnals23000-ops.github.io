@@ -6,11 +6,10 @@
    full row of its own (flex: 1 0 100%) instead of squeezing in beside the
    tool's own footer text. */
 .tb-hub{
-  flex:1 0 100%;
   box-sizing:border-box;
   width:100%;
   max-width:1080px;
-  margin:12px auto 0;
+  margin:14px auto 0;
   padding:0;
   display:flex;
   flex-wrap:wrap;
