@@ -1,4 +1,4 @@
-# tnals23000-ops.github.io — Toolbox hub
+# tnals23000-ops.github.io — HandyfulTools hub
 
 The hub site for the small browser tools in `tnals23000-ops`. One domain, one
 navigation, one set of policy pages; every working tool is served under a path
@@ -6,8 +6,14 @@ on this host as well as from its own repository.
 
 Published from `main` to:
 
-- **Cloudflare Pages — primary:** <https://tnals23000-ops.pages.dev/>
-- **GitHub Pages — mirror:** <https://tnals23000-ops.github.io/>
+- **Custom domain — canonical:** <https://handyfultools.com/> (Cloudflare Pages,
+  custom domain on the `tnals23000-ops` Pages project; this is the host every
+  `canonical`, `og:url`, sitemap entry and JSON-LD `url` names)
+- **Cloudflare Pages — preview:** <https://tnals23000-ops.pages.dev/> (same
+  deployment, no canonical of its own)
+- **GitHub Pages — mirror:** <https://tnals23000-ops.github.io/> (kept for the
+  existing search registrations; it serves the same files, whose canonical
+  points at the custom domain)
 
 ## What is where
 
@@ -33,8 +39,8 @@ Published from `main` to:
 
 GitHub Pages gives a project repository precedence over a folder with the same
 name in this repository, so the four tool paths (S001–S004) are served on
-**github.io** by the tool repositories themselves and on **Cloudflare Pages** by
-the copies kept here. The copies are generated, never edited by hand. S005
+**github.io** by the tool repositories themselves and on **Cloudflare Pages /
+handyfultools.com** by the copies kept here. The copies are generated, never edited by hand. S005
 (`/passport-photo/`) and S006 (`/invoice-generator/`) have no separate repository:
 they are first-party pages in this repository, so `sync-tools.sh` never touches
 them.
@@ -81,6 +87,13 @@ URLs follow. Use it when the custom domain is connected.
 the hub pages and S005/S006 are English-first with a Korean (and, for the
 invoice document, a separate document language). That is why the home page reads
 in English while `/image-compressor/` opens in Korean.
-- The "Toolbox" wordmark is a working name; rename it in the pages and in
-  `scripts/` once the domain is chosen.
+- The wordmark is **HandyfulTools**, matching the domain `handyfultools.com`
+  (renamed from the working name "Toolbox" on 9 December 2026 in #21). Change it
+  in the pages, `scripts/patch-tool-page.py` (footer nav), `README.md` — and
+  re-run `sync-tools.sh` so the tool copies pick up the new nav text.
+- `scripts/set-site-base.sh` only rewrites the hub pages, `robots.txt` and
+  `sitemap.xml`, and re-patches the tool copies. The two first-party tool pages
+  (`/passport-photo/`, `/invoice-generator/`) and the site address written into
+  the Privacy Policy and Terms prose are not covered by it — check them by hand
+  when the host changes.
 - `ads.txt` is intentionally absent until an AdSense publisher ID exists.

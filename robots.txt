@@ -5,4 +5,4 @@ Disallow: /qa/
 Disallow: /scripts/
 Disallow: /.cache/
 
-Sitemap: https://tnals23000-ops.pages.dev/sitemap.xml
+Sitemap: https://handyfultools.com/sitemap.xml

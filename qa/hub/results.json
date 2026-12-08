@@ -10,7 +10,7 @@
         "sw": 390,
         "iw": 390
       },
-      "title": "Toolbox — free browser tools for photos, names and files",
+      "title": "HandyfulTools — free browser tools for photos, names and files",
       "h1": "Six small tools.\nNothing to install, nothing to upload.",
       "desktop_status": 200,
       "desktop_overflow": {
@@ -147,7 +147,7 @@
         "sw": 390,
         "iw": 390
       },
-      "title": "About Toolbox — who runs it and how the tools are built",
+      "title": "About HandyfulTools — who runs it and how the tools are built",
       "h1": "A small toolbox for jobs that should take one minute.",
       "desktop_status": 200,
       "desktop_overflow": {
@@ -184,7 +184,7 @@
         "sw": 390,
         "iw": 390
       },
-      "title": "Privacy Policy — Toolbox",
+      "title": "Privacy Policy — HandyfulTools",
       "h1": "Privacy Policy",
       "desktop_status": 200,
       "desktop_overflow": {
@@ -214,7 +214,7 @@
         "sw": 390,
         "iw": 390
       },
-      "title": "Terms of Service — Toolbox",
+      "title": "Terms of Service — HandyfulTools",
       "h1": "Terms of Service",
       "desktop_status": 200,
       "desktop_overflow": {
@@ -245,7 +245,7 @@
         "sw": 390,
         "iw": 390
       },
-      "title": "Contact — Toolbox",
+      "title": "Contact — HandyfulTools",
       "h1": "Tell us what broke, or what is missing.",
       "desktop_status": 200,
       "desktop_overflow": {
@@ -327,7 +327,7 @@
         "sw": 390,
         "iw": 390
       },
-      "title": "Page not found — Toolbox",
+      "title": "Page not found — HandyfulTools",
       "h1": "That page is not here.",
       "desktop_status": 200,
       "desktop_overflow": {
@@ -513,7 +513,7 @@
       "tool": "pickdraw",
       "ok": true,
       "detail": {
-        "drawn": "1\n김민지\n2\n최유진",
+        "drawn": "1\n김민지\n2\n이서연",
         "has_two": true
       }
     },

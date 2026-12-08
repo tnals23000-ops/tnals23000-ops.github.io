@@ -1,4 +1,4 @@
-/* Toolbox hub — language toggle (English is the default and lives in the HTML).
+/* HandyfulTools hub — language toggle (English is the default and lives in the HTML).
    Each page defines window.HUB_I18N = { ko: { key: "…" } }; English text is read
    from the DOM at start, so the page still reads correctly without JavaScript. */
 (function () {
