@@ -52,22 +52,29 @@ bash scripts/sync-tools.sh      # clones/updates each tool repo, copies its stat
                                 #   - points canonical / og:url / JSON-LD at the hub
                                 #   - adds the /hub-foot.css footer navigation
                                 #   - adds the GA4 page-view tag (G-CRRRHXYT9K) once
-                                #   - lets that tag through the page's own CSP
-                                #   - updates tool copy that says there is no analytics
+                                #   - lets that tag and Google AdSense through the page's CSP
+                                #     (ad hosts, plus frame-src for the ad iframes)
+                                #   - updates stale copy that says there are no analytics/ads
 python3 scripts/check-hub.py    # links, assets, translation keys, noindex
 ```
 
 Run `sync-tools.sh` after a tool repository changes, and commit the result. The
 tool source repositories are only read by the script.
 
-What the patch deliberately does **not** do: it does not add advertising code and
-does not rewrite anything else about the tools. The GA4 tag is added as a
-same-origin file script (`/hub-ga.js`) so a page keeps `script-src 'self'`
-without `'unsafe-inline'`; only the three GA hosts are added to `script-src`,
-`connect-src` and `img-src`. The sentences in S002 and S004 that said the page
-carried no analytics are corrected to match what the hub actually does — page
-views only, never file or list contents — which is what `/privacy/` already
-describes for every tool. Re-run `sync-tools.sh` if those sentences change in a
+What the patch deliberately does **not** do: it does not add advertising code,
+does not place ads and does not rewrite anything else about the tools. The GA4 tag
+is added as a same-origin file script (`/hub-ga.js`) so a page keeps
+`script-src 'self'` without `'unsafe-inline'`. The CSP it widens names the GA
+hosts and the AdSense hosts (`pagead2.googlesyndication.com`,
+`googleads.g.doubleclick.net`, `adservice.google.com`,
+`tpc.googlesyndication.com`, `ep1/ep2.adtrafficquality.google`, …) in
+`script-src`, `connect-src` and `img-src`, and creates `frame-src` for the ad
+iframes when the page has none — `object-src`, `base-uri` and `form-action` stay
+`'none'`. Pages that carry no CSP at all (S001) are left that way. Sentences
+that said a tool carried no analytics or no ads are corrected to what the hub
+actually does — anonymous page views and Google ads that fund the free hosting,
+never file or list contents — which is what `/privacy/` already describes for
+every tool. Re-run `sync-tools.sh` if those sentences change in a
 tool repository.
 
 ## Changing the host
