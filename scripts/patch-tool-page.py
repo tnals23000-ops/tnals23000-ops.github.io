@@ -23,6 +23,54 @@ GA_HOSTS = (
     "https://*.google-analytics.com",
     "https://*.analytics.google.com",
 )
+# Google AdSense: the ad code, its creatives/pixels, its measurement endpoints
+# and its ad slots (cross-origin iframes) must be allowed on every tool copy, or
+# the CSP the tools keep turns ads off. Gathered from what gtag/adsbygoogle load;
+# keep this list in step with the tools' own repositories.
+AD_HOSTS = {
+    "script-src": (
+        "https://pagead2.googlesyndication.com",
+        "https://*.googlesyndication.com",
+        "https://tpc.googlesyndication.com",
+        "https://adservice.google.com",
+        "https://securepubads.g.doubleclick.net",
+        "https://googleads.g.doubleclick.net",
+        "https://www.google.com",
+        "https://www.gstatic.com",
+    ),
+    "img-src": (
+        "https://pagead2.googlesyndication.com",
+        "https://*.googlesyndication.com",
+        "https://tpc.googlesyndication.com",
+        "https://googleads.g.doubleclick.net",
+        "https://*.doubleclick.net",
+        "https://ep1.adtrafficquality.google",
+        "https://ep2.adtrafficquality.google",
+        "https://www.google.com",
+        "https://*.gstatic.com",
+    ),
+    "connect-src": (
+        "https://pagead2.googlesyndication.com",
+        "https://*.googlesyndication.com",
+        "https://tpc.googlesyndication.com",
+        "https://adservice.google.com",
+        "https://googleads.g.doubleclick.net",
+        "https://*.doubleclick.net",
+        "https://ep1.adtrafficquality.google",
+        "https://ep2.adtrafficquality.google",
+        "https://www.google.com",
+    ),
+    "frame-src": (
+        "https://googleads.g.doubleclick.net",
+        "https://*.doubleclick.net",
+        "https://tpc.googlesyndication.com",
+        "https://*.googlesyndication.com",
+        "https://pagead2.googlesyndication.com",
+        "https://*.adtrafficquality.google",
+        "https://www.google.com",
+    ),
+}
+
 # The tag is a file script instead of an inline snippet: the tool pages keep a
 # strict CSP (script-src 'self'), and an inline snippet would need
 # 'unsafe-inline'. hub-ga.js is the same snippet in one cached file.
@@ -34,65 +82,96 @@ GA_SNIPPET = (
     '\n<script src="/hub-ga.js"></script>'
 )
 
-# Copy that was true while the tool copies carried no analytics. The hub copy is
-# measured with GA4 page views (never file or list contents), so the sentence has
-# to follow, in the Korean source page and in each tool's English dictionary.
+# Copy that says the tool copies carry no analytics or no ads. Each tool
+# repository is the source of truth for its own page; these pairs only catch an
+# older copy that still carries a sentence the hub copy would make untrue (GA4
+# page views and Google ads fund the free hosting). Every pair is idempotent.
+KO_ANALYTICS = (
+    "사진 업로드나 외부 폰트는 없습니다. 페이지 방문 수는 Google Analytics 4로 집계하고, "
+    "무료 운영을 위한 호스팅 비용을 충당하려고 Google 광고를 게재할 수 있습니다."
+)
+EN_ANALYTICS = (
+    "There are no photo uploads and no third-party fonts. Page views are counted "
+    "with Google Analytics 4, and Google ads may be shown to cover the hosting cost "
+    "of the free service."
+)
 CLAIM_FIXES = (
     (
         "사진 업로드, 외부 폰트, 광고, 실서비스 분석 도구가 없습니다. "
         "측정 연결은 기본 비활성이고 개발 QA만 메모리 이벤트를 사용합니다. "
-        "실제 이용자 통계가 아니에요. 탭을 닫으면 메모리의 사진도 사라집니다.",
+        "실제 이용자 통계가 아니에요.",
+        KO_ANALYTICS,
+    ),
+    (
         "사진 업로드, 외부 폰트, 광고는 없습니다. "
-        "페이지 방문 수만 Google Analytics 4로 집계하며 사진 내용은 전송하지 않습니다. "
-        "탭을 닫으면 메모리의 사진도 사라집니다.",
+        "페이지 방문 수만 Google Analytics 4로 집계하며 사진 내용은 전송하지 않습니다.",
+        KO_ANALYTICS,
     ),
     (
         "There are no photo uploads, third-party fonts, ads or live analytics. "
         "Measurement hooks are inactive by default; developer QA uses memory-only "
-        "events, not aggregate user analytics. Closing the tab clears the in-memory photo.",
+        "events, not aggregate user analytics.",
+        EN_ANALYTICS,
+    ),
+    (
         "There are no photo uploads, third-party fonts or ads. Only page views are "
-        "counted with Google Analytics 4; photo contents are never sent. "
-        "Closing the tab clears the in-memory photo.",
+        "counted with Google Analytics 4; photo contents are never sent.",
+        EN_ANALYTICS,
     ),
     (
         "아니요. 모든 처리는 이 브라우저 탭 안에서 끝나고, 외부 전송 경로를 막아 두었습니다. "
         "회원가입도 없고, 새로 고치면 사진은 사라집니다.",
         "아니요. 사진 처리는 이 브라우저 탭 안에서 끝나고, 사진 파일은 어디로도 전송되지 "
-        "않습니다. 페이지 방문 수만 Google Analytics 4로 집계하며 사진 내용은 보내지 "
-        "않습니다. 회원가입도 없고, 새로 고치면 사진은 사라집니다.",
+        "않습니다. 페이지 방문 수만 Google Analytics 4로 집계하고, 무료 운영을 위한 호스팅 "
+        "비용을 충당하려고 Google 광고를 게재할 수 있습니다. 광고가 사진을 읽는 일은 없고, "
+        "회원가입도 없으며 새로 고치면 사진은 사라집니다.",
     ),
     (
         "No. Everything happens inside this browser tab and outbound connections are "
         "blocked by the page policy. No account, and reloading clears the photo.",
         "No. The photo is processed inside this browser tab and never sent anywhere. "
-        "Only anonymous page views are counted with Google Analytics 4 — never photo "
-        "contents. No account, and reloading clears the photo.",
+        "Page views are counted with Google Analytics 4, and Google ads may be shown to "
+        "cover the hosting cost of the free service; ads never read your photo. "
+        "No account, and reloading clears the photo.",
     ),
 )
 
 
-def allow_ga_in_csp(html: str) -> str:
-    """Let the GA4 tag run under the page's own Content-Security-Policy.
+def allow_third_party_in_csp(html: str) -> str:
+    """Let the GA4 tag and Google AdSense run under the page's own CSP.
 
-    Only the directives the tag needs are widened: script-src for gtag.js,
-    connect-src for the measurement requests, img-src for beacon fallbacks.
-    Everything else (object-src, base-uri, form-action, no 'unsafe-inline') stays.
+    Only the directives they need are widened: script-src for gtag.js and the ad
+    code, connect-src for measurement and ad requests, img-src for beacons and
+    creatives, and frame-src for ad slots (a tool page without frame-src falls
+    back to default-src 'self', which blocks every ad iframe, so the directive is
+    created when it is missing). Everything else (object-src, base-uri,
+    form-action, no 'unsafe-inline') stays, and already-listed hosts are skipped
+    so a re-sync never duplicates them.
     """
 
     def fix(match: re.Match) -> str:
         policy = match.group(1)
         directives = [d.strip() for d in policy.split(";") if d.strip()]
+        names = [d.partition(" ")[0] for d in directives]
         out = []
         for directive in directives:
             name, _, value = directive.partition(" ")
             sources = value.split()
-            if name in ("script-src", "connect-src", "img-src"):
+            if name in ("script-src", "connect-src", "img-src", "frame-src"):
                 if sources == ["'none'"]:
                     sources = ["'self'"]
-                for host in GA_HOSTS:
+                hosts = list(GA_HOSTS) if name != "frame-src" else []
+                hosts += list(AD_HOSTS[name])
+                for host in hosts:
                     if host not in sources:
                         sources.append(host)
             out.append(" ".join([name] + sources))
+        if "frame-src" not in names:
+            frame = "frame-src " + " ".join(AD_HOSTS["frame-src"])
+            if "object-src" in names:
+                out.insert(names.index("object-src"), frame)
+            else:
+                out.append(frame)
         return '<meta http-equiv="Content-Security-Policy" content="' + "; ".join(out) + '">'
 
     return re.sub(
@@ -205,9 +284,9 @@ def main() -> int:
 
     # 5. Google Analytics 4 on every tool copy — the hub measures page views on
     #    all of them (privacy §2). Idempotent: a second run adds nothing.
-    new = allow_ga_in_csp(html)
+    new = allow_third_party_in_csp(html)
     if new != html:
-        changed.append("csp for GA4")
+        changed.append("csp for GA4/ads")
         html = new
     if GA_ID not in html:
         if "</head>" in html:
