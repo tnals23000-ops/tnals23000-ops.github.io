@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Static checks for the hub before deploying: local assets exist, internal links
 resolve to a file or directory index, every translated key exists in both
-directions, and no page accidentally keeps a noindex on a tool page (S001-S006).
+directions, no page accidentally keeps a noindex on a tool page (S001-S006),
+the root ads.txt carries the AdSense line, and every public page carries the
+AdSense publisher tag exactly once.
 
 Run from the hub repository root: python3 scripts/check-hub.py
 """
@@ -11,6 +13,9 @@ import os
 import re
 import sys
 from urllib.parse import urlparse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from adsense_tag import ADSENSE_CLIENT, ADS_TXT_LINE  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = [
@@ -112,6 +117,32 @@ for page in PAGES:
             problems.append(f"{page}: Korean keys not on page {extra[:8]}")
     elif keys_html and not page.startswith(("instagrid", "image-", "random-", "exif-", "passport-", "invoice-")):
         problems.append(f"{page}: has data-i18n but no Korean dictionary")
+
+# AdSense: the root ads.txt line must exist exactly, and every page that readers
+# land on (all but the noindex 404) must carry the publisher tag exactly once.
+ads_txt = os.path.join(ROOT, "ads.txt")
+if not os.path.exists(ads_txt):
+    problems.append("missing ads.txt")
+else:
+    lines = [ln.strip() for ln in open(ads_txt, encoding="utf-8").read().splitlines() if ln.strip()]
+    if lines != [ADS_TXT_LINE]:
+        problems.append(f"ads.txt must be exactly {ADS_TXT_LINE!r}, got {lines}")
+
+for page in PAGES:
+    if page == "404.html":
+        continue  # noindex, no content: no ads there on purpose
+    path = os.path.join(ROOT, page)
+    if not os.path.exists(path):
+        continue
+    text = open(path, encoding="utf-8").read()
+    count = text.count(ADSENSE_CLIENT)
+    if count == 0:
+        problems.append(f"{page}: no AdSense tag ({ADSENSE_CLIENT})")
+    elif count > 1:
+        problems.append(f"{page}: AdSense tag appears {count} times")
+    m = re.search(r"<head[^>]*>(.*?)</head>", text, re.S | re.I)
+    if count and (not m or ADSENSE_CLIENT not in m.group(1)):
+        problems.append(f"{page}: AdSense tag outside <head>")
 
 print(json.dumps({"problems": problems}, ensure_ascii=False, indent=2))
 sys.exit(1 if problems else 0)

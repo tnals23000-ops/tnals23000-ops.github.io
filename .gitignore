@@ -1,2 +1,6 @@
 # local cache of the tool repositories (scripts/sync-tools.sh)
 .cache/
+
+# python bytecode from the scripts
+__pycache__/
+*.pyc

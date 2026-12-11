@@ -33,6 +33,7 @@ Published from `main` to:
 | `/hub-foot.css` | Footer navigation shared by the tool copies | — |
 | `/hub.js` | EN/KR toggle for the hub pages | — |
 | `/robots.txt`, `/sitemap.xml` | Search entry points | — |
+| `/ads.txt` | AdSense authorisation line for `pub-3808721364801028` | — |
 | `/404.html` | Real 404 for Cloudflare Pages (no SPA fallback) | — |
 
 ## The tool copies
@@ -52,18 +53,22 @@ bash scripts/sync-tools.sh      # clones/updates each tool repo, copies its stat
                                 #   - points canonical / og:url / JSON-LD at the hub
                                 #   - adds the /hub-foot.css footer navigation
                                 #   - adds the GA4 page-view tag (G-CRRRHXYT9K) once
+                                #   - adds the Google AdSense tag (ca-pub-3808721364801028) once
                                 #   - lets that tag and Google AdSense through the page's CSP
                                 #     (ad hosts, plus frame-src for the ad iframes)
                                 #   - updates stale copy that says there are no analytics/ads
-python3 scripts/check-hub.py    # links, assets, translation keys, noindex
+python3 scripts/add-adsense-hub-pages.py   # same AdSense tag on the hub's own seven pages
+python3 scripts/check-hub.py    # links, assets, translation keys, noindex, ads.txt, AdSense tag
 ```
 
 Run `sync-tools.sh` after a tool repository changes, and commit the result. The
 tool source repositories are only read by the script.
 
-What the patch deliberately does **not** do: it does not add advertising code,
-does not place ads and does not rewrite anything else about the tools. The GA4 tag
-is added as a same-origin file script (`/hub-ga.js`) so a page keeps
+What the patch deliberately does **not** do: it does not place ads and does not
+rewrite anything else about the tools. It does add the two third-party tags the
+hub itself uses: the GA4 page-view tag and the Google AdSense tag. Both are
+file scripts (`/hub-ga.js` for the measurement snippet,
+`pagead2.googlesyndication.com` for AdSense), so a page keeps
 `script-src 'self'` without `'unsafe-inline'`. The CSP it widens names the GA
 hosts and the AdSense hosts (`pagead2.googlesyndication.com`,
 `googleads.g.doubleclick.net`, `adservice.google.com`,
@@ -111,4 +116,9 @@ in English while `/image-compressor/` opens in Korean.
   (`/passport-photo/`, `/invoice-generator/`) and the site address written into
   the Privacy Policy and Terms prose are not covered by it — check them by hand
   when the host changes.
-- `ads.txt` is intentionally absent until an AdSense publisher ID exists.
+- `ads.txt` at the root is the AdSense authorisation line
+  `google.com, pub-3808721364801028, DIRECT, f08c47fec0942fa0`; `check-hub.py`
+  fails if it drifts. The publisher ID and the tag live in
+  `scripts/adsense_tag.py` — change them there, then re-run
+  `add-adsense-hub-pages.py` (it adds nothing when the ID is already present)
+  and `sync-tools.sh`. Ads are not placed yet: approval comes first.

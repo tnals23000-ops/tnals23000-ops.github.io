@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Make a tool page fit under the hub: no noindex, hub canonical, footer nav,
-Google Analytics 4 tag on every tool page.
+Google Analytics 4 and Google AdSense tags on every tool page.
 
 Used by scripts/sync-tools.sh on every copied tool page. The source pages stay
 untouched in their own repositories; this only touches the copy in the hub.
@@ -11,6 +11,9 @@ Example: patch-tool-page.py image-compressor/index.html https://example.com imag
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from adsense_tag import ADSENSE_CLIENT, ensure_adsense  # noqa: E402
 
 # GA4 property "InstaGrid Cropper" — the measurement ID shared by the whole hub
 # (see privacy/index.html §2). Every tool page under handyfultools.com reports
@@ -294,6 +297,15 @@ def main() -> int:
             changed.append("GA4 tag")
         else:
             print(f"WARN {path}: no </head>, GA4 tag not added", file=sys.stderr)
+    # 5b. Google AdSense — the publisher tag verification and ad serving look for.
+    #     Same rule as the hub's own pages (scripts/adsense_tag.py): one tag, and a
+    #     re-sync that already finds the publisher ID adds nothing.
+    html, added = ensure_adsense(html)
+    if added:
+        changed.append("AdSense tag")
+    elif ADSENSE_CLIENT not in html:
+        print(f"WARN {path}: no </head>, AdSense tag not added", file=sys.stderr)
+
     fixed = fix_claims(os.path.join(os.path.dirname(path), "src", "i18n.js"))
     claimed = replace_claims(html)
     if claimed != html:
