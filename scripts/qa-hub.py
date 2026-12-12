@@ -32,6 +32,7 @@ PAGES = [
     ("contact", "/contact/"),
     ("passport-photo", "/passport-photo/"),
     ("invoice-generator", "/invoice-generator/"),
+    ("signature-maker", "/signature-maker/"),
     ("not-found", "/404.html"),
 ]
 

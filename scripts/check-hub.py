@@ -31,6 +31,7 @@ PAGES = [
     "exif-cleaner/index.html",
     "passport-photo/index.html",
     "invoice-generator/index.html",
+    "signature-maker/index.html",
 ]
 problems = []
 
@@ -95,7 +96,7 @@ for page in PAGES:
         if target and not os.path.exists(target):
             problems.append(f"{page}: asset {src} -> missing {os.path.relpath(target, ROOT)}")
 
-    if page.startswith(("instagrid", "image-", "random-", "exif-", "passport-", "invoice-")):
+    if page.startswith(("instagrid", "image-", "random-", "exif-", "passport-", "invoice-", "signature-")):
         if re.search(r'content="[^"]*noindex', text):
             problems.append(f"{page}: still noindex")
 
@@ -115,7 +116,7 @@ for page in PAGES:
             problems.append(f"{page}: no Korean for {missing[:8]}")
         if extra:
             problems.append(f"{page}: Korean keys not on page {extra[:8]}")
-    elif keys_html and not page.startswith(("instagrid", "image-", "random-", "exif-", "passport-", "invoice-")):
+    elif keys_html and not page.startswith(("instagrid", "image-", "random-", "exif-", "passport-", "invoice-", "signature-")):
         problems.append(f"{page}: has data-i18n but no Korean dictionary")
 
 # AdSense: the root ads.txt line must exist exactly, and every page that readers

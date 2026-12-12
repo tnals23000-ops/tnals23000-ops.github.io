@@ -28,6 +28,7 @@ PAGES = (
     "contact/index.html",
     "passport-photo/index.html",
     "invoice-generator/index.html",
+    "signature-maker/index.html",
 )
 
 

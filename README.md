@@ -30,6 +30,7 @@ Published from `main` to:
 | `/contact/` | Contact: email, bug reports, privacy requests | yes |
 | `/passport-photo/` | PassportShot (S005) — passport/visa photo cropper, built in this repository | yes |
 | `/invoice-generator/` | SwiftInvoice (S006) — invoice/quote builder, built in this repository | yes |
+| `/signature-maker/` | SignForge (S007) — signature maker and sign-a-document page, built in this repository | yes |
 | `/hub-foot.css` | Footer navigation shared by the tool copies | — |
 | `/hub.js` | EN/KR toggle for the hub pages | — |
 | `/robots.txt`, `/sitemap.xml` | Search entry points | — |
@@ -42,7 +43,7 @@ GitHub Pages gives a project repository precedence over a folder with the same
 name in this repository, so the four tool paths (S001–S004) are served on
 **github.io** by the tool repositories themselves and on **Cloudflare Pages /
 handyfultools.com** by the copies kept here. The copies are generated, never edited by hand. S005
-(`/passport-photo/`) and S006 (`/invoice-generator/`) have no separate repository:
+(`/passport-photo/`), S006 (`/invoice-generator/`) and S007 (`/signature-maker/`) have no separate repository:
 they are first-party pages in this repository, so `sync-tools.sh` never touches
 them.
 
@@ -57,7 +58,7 @@ bash scripts/sync-tools.sh      # clones/updates each tool repo, copies its stat
                                 #   - lets that tag and Google AdSense through the page's CSP
                                 #     (ad hosts, plus frame-src for the ad iframes)
                                 #   - updates stale copy that says there are no analytics/ads
-python3 scripts/add-adsense-hub-pages.py   # same AdSense tag on the hub's own seven pages
+python3 scripts/add-adsense-hub-pages.py   # same AdSense tag on the hub's own eight pages
 python3 scripts/check-hub.py    # links, assets, translation keys, noindex, ads.txt, AdSense tag
 ```
 
@@ -112,8 +113,8 @@ in English while `/image-compressor/` opens in Korean.
   in the pages, `scripts/patch-tool-page.py` (footer nav), `README.md` — and
   re-run `sync-tools.sh` so the tool copies pick up the new nav text.
 - `scripts/set-site-base.sh` only rewrites the hub pages, `robots.txt` and
-  `sitemap.xml`, and re-patches the tool copies. The two first-party tool pages
-  (`/passport-photo/`, `/invoice-generator/`) and the site address written into
+  `sitemap.xml`, and re-patches the tool copies. The three first-party tool pages
+  (`/passport-photo/`, `/invoice-generator/`, `/signature-maker/`) and the site address written into
   the Privacy Policy and Terms prose are not covered by it — check them by hand
   when the host changes.
 - `ads.txt` at the root is the AdSense authorisation line
