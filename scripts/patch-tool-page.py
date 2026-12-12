@@ -73,6 +73,14 @@ AD_HOSTS = {
         "https://www.google.com",
     ),
 }
+# Cloudflare Web Analytics: the Cloudflare edge injects its beacon script into every
+# HTML response (and /privacy/ section 2 documents it), so a tool page that keeps its
+# own CSP must allow both the script and the RUM endpoint it posts to, or the beacon
+# is blocked and the console shows a script-src-elem violation on every page view.
+CF_HOSTS = {
+    "script-src": ("https://static.cloudflareinsights.com",),
+    "connect-src": ("https://cloudflareinsights.com",),
+}
 
 # The tag is a file script instead of an inline snippet: the tool pages keep a
 # strict CSP (script-src 'self'), and an inline snippet would need
@@ -147,7 +155,9 @@ def allow_third_party_in_csp(html: str) -> str:
     code, connect-src for measurement and ad requests, img-src for beacons and
     creatives, and frame-src for ad slots (a tool page without frame-src falls
     back to default-src 'self', which blocks every ad iframe, so the directive is
-    created when it is missing). Everything else (object-src, base-uri,
+    created when it is missing). The Cloudflare Web Analytics beacon the edge
+    injects needs script-src and connect-src as well (CF_HOSTS). Everything else
+    (object-src, base-uri,
     form-action, no 'unsafe-inline') stays, and already-listed hosts are skipped
     so a re-sync never duplicates them.
     """
@@ -165,6 +175,7 @@ def allow_third_party_in_csp(html: str) -> str:
                     sources = ["'self'"]
                 hosts = list(GA_HOSTS) if name != "frame-src" else []
                 hosts += list(AD_HOSTS[name])
+                hosts += list(CF_HOSTS.get(name, ()))
                 for host in hosts:
                     if host not in sources:
                         sources.append(host)
