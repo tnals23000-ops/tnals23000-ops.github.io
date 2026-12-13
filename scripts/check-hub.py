@@ -96,6 +96,18 @@ for page in PAGES:
         if target and not os.path.exists(target):
             problems.append(f"{page}: asset {src} -> missing {os.path.relpath(target, ROOT)}")
 
+    # the share card image must resolve to a file in this repo
+    for url in sorted(set(re.findall(r'<meta property="og:image" content="([^"]+)"', text))):
+        rel = url
+        for prefix in ("https://handyfultools.com/", "http://handyfultools.com/",
+                       "https://www.handyfultools.com/"):
+            if rel.startswith(prefix):
+                rel = "/" + rel[len(prefix):]
+                break
+        target = local_target(rel, page_dir)
+        if target and not os.path.exists(target):
+            problems.append(f"{page}: og:image {url} -> missing {os.path.relpath(target, ROOT)}")
+
     if page.startswith(("instagrid", "image-", "random-", "exif-", "passport-", "invoice-", "signature-")):
         if re.search(r'content="[^"]*noindex', text):
             problems.append(f"{page}: still noindex")
